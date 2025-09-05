@@ -100,6 +100,18 @@ export const profile = {
       ],
     },
   ],
+  education: [
+    {
+      school: "SMK Negeri 1 Pangkalan Bun",
+      degree: "Accounting",
+      start: "2012",
+      end: "2015",
+    },
+  ],
+  certifications: [
+    { name: "Remote Pilot License", issued: "2022" },
+    { name: "ArcGIS Pro Training", issued: "2021" },
+  ],
   automationTools: [
     // Hardware platforms — built by me and used in production (top)
     {

@@ -6,7 +6,6 @@ import {
   MapPin,
   Phone,
   Github,
-  ExternalLink,
   Check,
   Sparkles,
   Download,
@@ -79,8 +78,6 @@ export default function Portfolio() {
       <Noise />
       <Hero />
       <RoleFocus />
-      <Builds />
-      <Analytics />
       <PastExperience />
       <Education />
       <Certifications />
@@ -95,10 +92,9 @@ export default function Portfolio() {
 function SideNav() {
   const sections = [
     { id: "role", label: "Role" },
-    { id: "builds", label: "Builds" },
-    { id: "analytics", label: "Analytics" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
+    { id: "certifications", label: "Certifications" },
     { id: "contact", label: "Contact" },
   ];
   const [active, setActive] = useState(sections[0].id);
@@ -204,21 +200,6 @@ function PrimaryButton({ href, children }: { href: string; children: React.React
   );
 }
 
-function SecondaryButton({ href, children }: { href: string; children: React.ReactNode }) {
-  const link = href === "#" ? "#contact" : href;
-  return (
-    <motion.a
-      href={link}
-      onClick={(e) => smoothScroll(e as any, link)}
-      className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 px-4 py-2 hover:bg-neutral-100"
-      whileHover={{ y: -1 }}
-      whileTap={{ scale: 0.98 }}
-    >
-      {children}
-    </motion.a>
-  );
-}
-
 function HeroLinks() {
   return (
     <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-neutral-700">
@@ -306,134 +287,7 @@ function RoleFocus() {
   );
 }
 
-// ---------------- Builds & Projects (includes hardware) ----------------
-function Builds() {
-  if (!Array.isArray(profile.automationTools) || !profile.automationTools.length) return null;
-  return (
-    <section id="builds" className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.12 }}
-        className="mx-auto max-w-6xl px-4"
-      >
-        <SectionHeader title="Builds & Projects" />
-        <p className="mt-3 text-neutral-700 max-w-3xl">
-          Software and platforms I built to remove manual work, enforce consistency, and increase throughput.
-        </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {profile.automationTools.map((tool, i) => (
-            <AutomationCard key={i} tool={tool} />
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-function statusStyles(status?: string) {
-  const s = String(status || "").toLowerCase();
-  if (s.includes("progress")) return "border-amber-300 text-amber-800 bg-amber-50";
-  if (s.includes("ship")) return "border-emerald-300 text-emerald-800 bg-emerald-50";
-  return "border-neutral-300 text-neutral-700 bg-neutral-50";
-}
-
-function AutomationCard({ tool }: { tool: any }) {
-  const demoHref = tool.link && tool.link !== "#" ? tool.link : "#contact";
-  return (
-    <motion.div
-      variants={slideUpFast}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.1 }}
-      className="rounded-3xl border border-neutral-200 p-6"
-    >
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <div className="font-medium text-lg tracking-tight">{tool.title}</div>
-          {tool.description && (
-            <p className="mt-1 text-sm text-neutral-700">{tool.description}</p>
-          )}
-        </div>
-        <span className={`text-[10px] px-2 py-1 rounded-full border ${statusStyles(tool.status)}`}>
-          {tool.status}
-        </span>
-      </div>
-      <p className="mt-3 text-sm text-neutral-700"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Problem</span><br />{tool.problem}</p>
-      <p className="mt-3 text-sm text-neutral-800"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Approach</span><br />{tool.approach}</p>
-      <p className="mt-3 text-sm text-neutral-800"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Impact</span><br />{tool.impact}</p>
-      {Array.isArray(tool.stack) && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {tool.stack.map((t: string, idx: number) => (
-            <span key={idx} className="px-2 py-1 rounded-full text-[10px] border border-neutral-200">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-      <div className="mt-4 flex gap-2">
-        <SecondaryButton href={demoHref}>
-          <ExternalLink size={16} /> Demo
-        </SecondaryButton>
-        <SecondaryButton href={`mailto:${profile.links.email}?subject=${encodeURIComponent(tool.title)} demo`}>
-          <Mail size={16} /> Ask
-        </SecondaryButton>
-      </div>
-    </motion.div>
-  );
-}
-
-// ---------------- Analytics (card details) ----------------
-function Analytics() {
-  if (!Array.isArray(profile.analytics) || !profile.analytics.length) return null;
-  return (
-    <section id="analytics" className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-6xl px-4"
-      >
-        <SectionHeader title="Analytics Outputs" />
-        <p className="mt-3 text-neutral-700 max-w-3xl">
-          Decision products derived from aerial data. Each card shows the purpose and operational impact.
-        </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {profile.analytics.map((an, i) => (
-            <motion.div
-              key={i}
-              variants={slideUpFast}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.12 }}
-              className="rounded-3xl border border-neutral-200 p-6"
-            >
-              <div className="font-medium text-lg tracking-tight">{an.name}</div>
-              <p className="mt-2 text-sm text-neutral-700">{an.description}</p>
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div>
-                  <div className="text-xs uppercase tracking-wide text-neutral-500">Use</div>
-                  <p className="mt-1 text-neutral-800">{an.use}</p>
-                </div>
-                <div>
-                  <div className="text-xs uppercase tracking-wide text-neutral-500">Impact</div>
-                  <p className="mt-1 text-neutral-800">{an.impact}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-        <div className="mt-6 flex justify-center">
-          <SecondaryButton href="#contact">See more</SecondaryButton>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-// ---------------- Past Experience (below analytics) ----------------
+// ---------------- Past Experience ----------------
 function PastExperience() {
   const past = Array.isArray(profile.experiences) ? profile.experiences.slice(1) : [];
   if (!past.length) return null;
@@ -817,7 +671,7 @@ function __runSmokeTests() {
     __assert(!!motion && typeof (motion as any).div === "function", "framer-motion available or safely shimmed");
     __assert(typeof (motion as any).img === "function", "motion.img available");
     __assert(typeof Magnetic === "function", "Magnetic component defined");
-    __assert(typeof Mail === "function" && typeof ExternalLink === "function", "lucide-react icons available");
+    __assert(typeof Mail === "function" && typeof Github === "function", "lucide-react icons available");
     __assert(typeof profile.name === "string" && profile.name.length > 0, "profile.name present");
 
     __assert(Array.isArray(profile.automationTools) && profile.automationTools.length >= 5, "automation tools present incl. hardware");
@@ -825,14 +679,11 @@ function __runSmokeTests() {
       (a) => a && typeof a.title === "string" && typeof a.problem === "string" && typeof a.approach === "string" && typeof a.impact === "string"
     );
     __assert(okAuto, "automation tool fields valid with problem/approach/impact");
-
-    __assert(Array.isArray(profile.analytics) && profile.analytics.length >= 3, "analytics cards present");
-
     if (typeof document !== 'undefined') {
       __assert(!!document.querySelector('nav[aria-label="Section navigation"]'), "floating side navbar present");
       __assert(!!document.querySelector('input[type="search"]'), 'search bar present');
       __assert(getComputedStyle(document.documentElement).scrollBehavior === 'smooth', 'smooth scroll enabled');
-      ['role','builds','analytics','experience','education','contact'].forEach(id => {
+      ['role','experience','education','certifications','contact'].forEach(id => {
         __assert(!!document.getElementById(id), `section #${id} exists`);
       });
     }
