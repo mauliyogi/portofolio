@@ -11,6 +11,7 @@ import {
   Check,
   Sparkles,
   MoveRight,
+  Menu,
   Download,
 } from "lucide-react";
 
@@ -218,20 +219,30 @@ export default function App() {
 function Header() {
   const { scrollYProgress } = useScroll();
   const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="sticky top-0 z-50 bg-white/85 backdrop-blur border-b border-neutral-200">
       <motion.div style={{ width }} className="h-0.5 bg-neutral-900" />
-      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <div className="relative mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
         <a href="#top" className="font-semibold tracking-tight text-lg">
           {profile.name}
         </a>
-        <nav className="flex items-center gap-1 text-sm">
-          <NavLink href="#role">Role</NavLink>
-          <NavLink href="#builds">Builds</NavLink>
-          <NavLink href="#monitoring">Monitoring</NavLink>
-          <NavLink href="#hardware">Hardware</NavLink>
-          <NavLink href="#education">Education</NavLink>
-          <NavLink href="#contact">Contact</NavLink>
+        <button
+          className="md:hidden p-2 rounded focus:outline-none focus:ring-2 focus:ring-neutral-400"
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+        <nav
+          className={`${menuOpen ? 'flex flex-col absolute top-full left-0 w-full bg-white border-b border-neutral-200 px-4 py-2' : 'hidden'} md:static md:flex md:flex-row md:items-center md:gap-1 text-sm`}
+        >
+          <NavLink href="#role" onClick={() => setMenuOpen(false)}>Role</NavLink>
+          <NavLink href="#builds" onClick={() => setMenuOpen(false)}>Builds</NavLink>
+          <NavLink href="#monitoring" onClick={() => setMenuOpen(false)}>Monitoring</NavLink>
+          <NavLink href="#hardware" onClick={() => setMenuOpen(false)}>Hardware</NavLink>
+          <NavLink href="#education" onClick={() => setMenuOpen(false)}>Education</NavLink>
+          <NavLink href="#contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
           <CTAButtons />
         </nav>
       </div>
@@ -253,11 +264,14 @@ function CTAButtons() {
   );
 }
 
-function NavLink({ href, children }) {
+function NavLink({ href, children, onClick }) {
   return (
     <motion.a
       href={href}
-      onClick={(e) => smoothScroll(e, href)}
+      onClick={(e) => {
+        smoothScroll(e, href);
+        if (onClick) onClick(e);
+      }}
       className="relative px-3 py-2 rounded-xl hover:bg-neutral-100 focus:outline-none"
       variants={fadeIn}
       initial="hidden"
@@ -286,7 +300,7 @@ function Hero() {
   return (
     <section id="top" ref={ref} className="relative overflow-hidden pt-20 pb-12">
       <GridBG />
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
           <motion.img
             src={profile.avatarUrl}
@@ -296,10 +310,10 @@ function Hero() {
             style={{ y: y1, scale }}
           />
           <div>
-            <motion.h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight" style={{ y: y2 }}>
+            <motion.h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight" style={{ y: y2 }}>
               {profile.name}
             </motion.h1>
-            <p className="mt-2 text-lg text-neutral-700">{profile.headline}</p>
+            <p className="mt-2 text-base sm:text-lg text-neutral-700">{profile.headline}</p>
             <p className="mt-3 inline-flex items-center gap-2 text-sm text-neutral-600">
               <MapPin size={16} /> {profile.location}
             </p>
