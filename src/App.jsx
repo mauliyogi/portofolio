@@ -5,51 +5,69 @@ import {
   Linkedin,
   MapPin,
   Phone,
-  Globe,
   Github,
   ExternalLink,
   Check,
   Sparkles,
-  Menu,
   Download,
 } from "lucide-react";
 
-// ---- Framer Motion safe adapter ----
-const motion = FM?.motion || new Proxy(
-  {},
-  {
-    get: (_t, tag) =>
-      React.forwardRef(({ children, ...props }, ref) => {
-        const Tag = tag;
-        return (
-          <Tag ref={ref} {...props}>
-            {children}
-          </Tag>
-        );
-      }),
+// ---- Framer Motion robust shim ----
+function createMotionShim() {
+  const factory = (tag: any) =>
+    React.forwardRef(({ children, ...props }: any, ref: any) => {
+      const Tag: any = tag;
+      return (
+        <Tag ref={ref} {...props}>
+          {children}
+        </Tag>
+      );
+    });
+
+  // Base proxy that returns intrinsic elements for any tag
+  const baseProxy: any = new Proxy(
+    {},
+    {
+      get: (_t, prop) => (typeof prop === "string" ? factory(prop) : undefined),
+    }
+  );
+
+  // If FM.motion exists, wrap it so missing tags fall back to our factory
+  const fmMotion: any = (FM as any)?.motion;
+  if (fmMotion) {
+    return new Proxy(fmMotion, {
+      get(target: any, prop: any, receiver) {
+        const existing = Reflect.get(target, prop, receiver);
+        if (typeof existing === "function") return existing;
+        return typeof prop === "string" ? factory(prop) : existing;
+      },
+    });
   }
-);
-const useMotionValue = FM?.useMotionValue || (() => ({ set: () => {}, get: () => 0 }));
-const useSpring = FM?.useSpring || ((v) => v);
-const useScroll = FM?.useScroll || (() => ({ scrollYProgress: { on: () => {}, get: () => 0 } }));
-const useTransform = FM?.useTransform || ((_, __, out) => (Array.isArray(out) ? out[0] : out));
-const useReducedMotion = FM?.useReducedMotion || (() => false);
+
+  return baseProxy;
+}
+
+const motion: any = createMotionShim();
+const useMotionValue = (FM as any)?.useMotionValue || (() => ({ set: () => {}, get: () => 0 } as any));
+const useSpring = (FM as any)?.useSpring || ((v: any) => v);
+const useScroll = (FM as any)?.useScroll || ((..._args: any[]) => ({ scrollYProgress: { on: () => {}, get: () => 0 } } as any));
+const useTransform = (FM as any)?.useTransform || ((_: any, __: any, out: any) => (Array.isArray(out) ? out[0] : out));
+const useReducedMotion = (FM as any)?.useReducedMotion || (() => false);
 
 // ======== EDIT THIS DATA ONLY ========
 const profile = {
   name: "Mauli Yogi",
-  headline: "UAV Systems & GIS Automation Engineer",
+  headline: "UAV & GIS Specialist",
   summary:
-    "I design UAV + GIS workflows and code automation that replaces repetitive steps with reliable pipelines. Focus: AI-assisted coding and a robust UAV monitoring system to keep missions, processing, and deliverables fully traceable.",
+    "UAV operations and GIS analysis specialist. I also leverage AI to build and code automation that simplifies workflows and improves traceability across mapping pipelines.",
   location: "Central Kalimantan, Indonesia",
   avatarUrl:
     "https://api.dicebear.com/9.x/initials/svg?seed=Mauli%20Yogi&scale=80&fontWeight=700&backgroundType=gradientLinear",
   links: {
-    email: "hello@example.com",
-    phone: "+62 812-0000-0000",
-    linkedin: "https://www.linkedin.com/in/mauliyogi/",
-    website: "https://example.com",
-    github: "https://github.com/",
+    email: "mauliyogi@gmail.com",
+    phone: "+62 821-5483-4015",
+    linkedin: "https://www.linkedin.com/in/mauliyogi",
+    github: "https://github.com/mauliyogi",
     cv: "#", // replace with a real file
   },
   skills: [
@@ -60,10 +78,11 @@ const profile = {
     "Mission Planner",
     "Agisoft Metashape",
     "ArcMap",
+    "Global Mapper",
     "Python",
     "TypeScript",
     "Automation",
-    "AI-assisted Dev",
+    "LLM",
     "Remote Sensing",
   ],
   experiences: [
@@ -73,50 +92,104 @@ const profile = {
       start: "2021",
       end: "Present",
       location: "Pangkalan Bun, Indonesia",
+      description:
+        "I own end-to-end mapping operations: mission planning, data capture, processing, QA, and delivery. I also code the automation used by the team and maintain the fixed‑wing and spray platforms used in production.",
       bullets: [
         "Capture aerial imagery and video for plantation monitoring.",
         "Convert imagery to orthomosaics and decision‑ready maps.",
         "Analyze outputs to support management decisions.",
         "Assemble and maintain UAV platforms.",
         "Own spatial data QA and delivery to stakeholders.",
-        "Built in‑house automation tools: Batch Geotagger, Metashape importer, Spray planner.",
       ],
-      stack: ["UAV", "Metashape", "ArcMap", "Mission Planner", "Python"],
+      stack: [
+        "UAV",
+        "Metashape",
+        "ArcMap",
+        "Global Mapper",
+        "Mission Planner",
+        "Python",
+        "TypeScript",
+        "LLM",
+      ],
       impact: [
         "Reduced geotag/import prep from hours to minutes via automation.",
         "Improved geotag accuracy by auto‑trimming off‑mission test frames.",
-        "Delivered custom scripts adopted across plantation teams.",
+        "Standardized CarryMap packaging with consistent symbology and labels.",
+        "Faster spray planning through auto‑.waypoints generation.",
+      ],
+    },
+    // Past roles
+    {
+      role: "Accounting Staff",
+      company: "PT. Media Palangka Pambelum",
+      start: "2017",
+      end: "2019",
+      location: "Pangkalan Bun, Indonesia",
+      bullets: [
+        "Maintained accounts and fixed assets.",
+        "Reconciled discrepancies and produced financial reports.",
+        "Handled end‑to‑end accounting cycle and statements.",
+      ],
+    },
+    {
+      role: "Administration Staff",
+      company: "PT. Media Kalimantan Mandiri",
+      start: "2017",
+      end: "2017",
+      location: "Pangkalan Bun, Indonesia",
+      bullets: [
+        "Optimized initiatives with marketing team.",
+        "Managed records and databases.",
+        "Issued invoices, processed payments, updated accounts.",
+        "Supported events and workshops.",
+      ],
+    },
+    {
+      role: "Logistic Staff",
+      company: "PT. Media Kalimantan Mandiri",
+      start: "2015",
+      end: "2016",
+      location: "Pangkalan Bun, Indonesia",
+      bullets: [
+        "Tracked inventory and ran cycle counts.",
+        "Replenished stock to avoid production interruptions.",
+        "Maintained safe, organized storage by category.",
       ],
     },
   ],
   automationTools: [
+    // Hardware platforms — built by me and used in production (top)
     {
-      title: "Fixed‑Wing Mapping UAV",
-      stack: ["Custom Build", "Pixhawk"],
+      title: "Mapping UAV (Fixed Wing)",
+      stack: ["UAV", "Assembly", "Tuning"],
       status: "Shipped",
-      problem: "Needed efficient coverage of large plantation blocks.",
+      problem: "Need high‑coverage mapping with long endurance in large plantations.",
       approach:
-        "Designed long‑endurance airframe with Pixhawk autopilot and quick‑swap camera bay.",
-      impact: "Maps ~250 ha per flight, cutting required sorties for estate surveys.",
-      link: "#",
+        "I assembled and tuned a fixed‑wing platform optimized for endurance and coverage with stable telemetry links and mapping payload.",
+      impact:
+        "~50 min flight (30% reserve), ~250 ha per flight, 35 km distance, up to 12 km telemetry in flat terrain.",
+      description:
+        "Platform used for routine aerial mapping to feed the orthomosaic pipeline.",
     },
     {
-      title: "Spraying Drone",
-      stack: ["Custom Build", "PX4", "10 L tank"],
+      title: "Spraying UAV (Quadcopter)",
+      stack: ["UAV", "Assembly", "Spray System"],
       status: "Shipped",
-      problem: "Manual spot spraying wastes chemicals and time.",
+      problem: "Manual spot spraying is slow and inconsistent.",
       approach:
-        "Built quadcopter with pump and waypoint‑controlled valves for targeted application.",
-      impact: "Enables precise treatment with reduced chemical use.",
-      link: "#",
+        "I built and configured a spray drone with servo‑controlled pump integration compatible with Mission Planner commands.",
+      impact:
+        "~20 min flight, 10 L capacity, accurate spot application reduces chemical use and drift.",
+      description: "Deployed for spot‑spray missions generated by the Spot Spray Planner tool.",
     },
+    // Software builds — made by me
     {
       title: "Batch Geotagger",
       stack: ["Python", "Standalone EXE"],
       status: "Shipped",
       problem: "Manual per‑flight geotagging in Mission Planner is slow and error‑prone.",
       approach:
-        "Scan mission folders (F1, F2, …). Pair photos with BIN logs, detect CAM vs photo mismatch, trim early test shots, export clean CSV for Metashape.",
+        "I built a tool that scans mission folders (F1, F2, …), pairs photos with BIN logs, detects CAM vs photo mismatch, trims early test shots, and exports clean CSV for Metashape.",
       impact: "Cuts prep from ~1–2h to ~5–10m. Fewer bad tags and rework.",
       link: "#",
     },
@@ -126,7 +199,7 @@ const profile = {
       status: "Shipped",
       problem: "Importing flights and references chunk‑by‑chunk wastes time.",
       approach:
-        "Create chunks per flight, attach reference CSV, map XYZ/Yaw/Pitch/Roll, auto‑name chunks, save project.",
+        "I wrote a plugin that creates chunks per flight, attaches reference CSV, maps XYZ/Yaw/Pitch/Roll, auto‑names chunks, and saves the project.",
       impact: "Removes repetitive import work and naming mistakes.",
       link: "#",
     },
@@ -136,50 +209,66 @@ const profile = {
       status: "Shipped",
       problem: "CarryMap creation needs many SHP overlays, styles, and queries.",
       approach:
-        "Parse ECW filename → load required SHPs → apply symbology/labels/queries → set MXD name → export.",
+        "I automated ECW‑driven templates: parse ECW filename → load required SHPs → apply symbology/labels/queries → set MXD name → export.",
       impact: "Standardized deliverables and faster CMF turnaround.",
       link: "#",
     },
     {
-      title: "Spot Spray Plan",
-      stack: ["GIS", "Mission Planner"],
+      title: "Spot Spray Planner (ArcMap Plugin)",
+      stack: ["Python", "ArcMap"],
       status: "Shipped",
       problem: "Authoring .waypoints for spray missions is tedious.",
       approach:
-        "Convert point SHP/DBF (coords+alt) into MP .waypoints with open‑pump → loiter → close‑pump sequence.",
-      impact: "Precision spot spraying with minimal MP work.",
+        "I built a converter from point SHP/DBF (coords+alt) to Mission Planner .waypoints with open‑pump → loiter → close‑pump sequence.",
+      impact: "Precision spot spraying with minimal Mission Planner work.",
       link: "#",
     },
     {
-      title: "Bulk QR Code Web App",
+      title: "Bulk Qr Code (Web App)",
       stack: ["TypeScript", "Web"],
       status: "Shipped",
       problem: "Manual QR generation slows map verification.",
-      approach: "Bulk‑generate codes linked to server data with CSV import/export.",
+      approach:
+        "I created a web app to bulk‑generate codes linked to server data with CSV import/export.",
       impact: "Rapid code creation for verified map workflows.",
       link: "#",
     },
+    {
+      title: "UAV Monitoring System",
+      stack: ["AI", "Web"],
+      status: "In Progress",
+      problem: "No unified tracking for flights, processing, and outputs.",
+      approach:
+        "Designing asset registry, flight‑log ingestion, processing pipelines, QA flags, alerts, dashboards, and AI summaries/fix suggestions.",
+      impact: "End‑to‑end traceability and quicker incident recovery.",
+      link: "#",
+    },
   ],
+  // Detailed analytics outputs (cards)
   analytics: [
     {
-      title: "Land use",
-      use: "Classify crop, water, and infrastructure for planning.",
-      impact: "Supports estate allocation decisions.",
+      name: "Land‑Use Map",
+      description: "Classified land uses from imagery for planning and compliance.",
+      use: "Estate planning, zoning, compliance checks.",
+      impact: "Faster approvals and clearer allocation of field work.",
     },
     {
-      title: "Contour",
-      use: "Derive elevation lines from UAV DEM.",
-      impact: "Guides drainage and road design.",
+      name: "Contour & DTM",
+      description: "Elevation contours and terrain models from photogrammetry.",
+      use: "Engineering estimates, road planning, drainage design.",
+      impact: "Better earthwork planning and reduced rework.",
     },
     {
-      title: "Slope",
-      use: "Compute slope percentage across terrain.",
-      impact: "Highlights erosion risk zones.",
+      name: "Slope Analysis",
+      description: "Percent slope raster derived from DTM.",
+      use: "Erosion risk, accessibility, machine routing.",
+      impact: "Safer routing and optimized block operations.",
     },
     {
-      title: "Flood",
-      use: "Model water accumulation from elevation and rainfall.",
-      impact: "Identifies flood‑prone areas for mitigation.",
+      name: "Flood Susceptibility",
+      description: "Low‑lying areas flagged via terrain + historical water presence.",
+      use: "Drainage improvement prioritization and risk alerts.",
+      impact: "Reduced downtime after heavy rain.",
     },
   ],
   education: [
@@ -196,20 +285,30 @@ const profile = {
       end: "2015",
     },
   ],
+  certifications: [
+    { name: "EF SET English Certificate (C2 Proficient)", issued: "Jul 2020" },
+    { name: "APDI Remote Pilot Certification", issued: "Jul 2025" },
+  ],
 };
 // ======== END EDIT ZONE ========
 
 // ---- Animation variants ----
 const slideUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
 };
-const fadeIn = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.5 } } };
+const slideUpFast = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.22, ease: "easeOut" } },
+};
+const fadeIn = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.25 } } };
 
-export default function App() {
-  // Light mode only + smooth scroll
+export default function Portfolio() {
+  // Light mode default + smooth scroll
   useEffect(() => {
-    if (typeof document !== "undefined") document.documentElement.style.scrollBehavior = "smooth";
+    if (typeof document !== "undefined") {
+      document.documentElement.style.scrollBehavior = "smooth";
+    }
   }, []);
   return (
     <main className="bg-white text-neutral-900 min-h-screen">
@@ -217,11 +316,14 @@ export default function App() {
       <Header />
       <Hero />
       <RoleFocus />
-      <Analytics />
       <Builds />
+      <Analytics />
+      <PastExperience />
       <Education />
+      <Certifications />
       <Footer />
       <CursorSpotlight />
+      <SideNav />
     </main>
   );
 }
@@ -230,79 +332,75 @@ export default function App() {
 function Header() {
   const { scrollYProgress } = useScroll();
   const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="sticky top-0 z-50 bg-white/85 backdrop-blur border-b border-neutral-200">
       <motion.div style={{ width }} className="h-0.5 bg-neutral-900" />
-      <div className="relative mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
-        <a href="#top" className="font-semibold tracking-tight text-lg">
-          {profile.name}
-        </a>
-        <button
-          className="md:hidden p-2 rounded focus:outline-none focus:ring-2 focus:ring-neutral-400"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          <Menu className="w-6 h-6" />
-        </button>
-        <nav
-          className={`${menuOpen ? 'flex flex-col absolute top-full left-0 w-full bg-white border-b border-neutral-200 px-4 py-2' : 'hidden'} md:static md:flex md:flex-row md:items-center md:gap-1 text-sm`}
-        >
-          <NavLink href="#role" onClick={() => setMenuOpen(false)}>Role</NavLink>
-          <NavLink href="#analytics" onClick={() => setMenuOpen(false)}>Analytics</NavLink>
-          <NavLink href="#builds" onClick={() => setMenuOpen(false)}>Builds</NavLink>
-          <NavLink href="#education" onClick={() => setMenuOpen(false)}>Education</NavLink>
-          <NavLink href="#contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
-          <CTAButtons />
-        </nav>
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-center">
+        <div id="header-title" className="font-semibold tracking-widest text-xs md:text-sm">PORTOFOLIO</div>
       </div>
     </div>
   );
 }
 
-function CTAButtons() {
-  const cvHref = profile.links.cv && profile.links.cv !== "#" ? profile.links.cv : "#contact";
+// ---------------- Floating Side Nav ----------------
+function SideNav() {
+  const sections = [
+    { id: "role", label: "Role" },
+    { id: "builds", label: "Builds" },
+    { id: "analytics", label: "Analytics" },
+    { id: "experience", label: "Experience" },
+    { id: "education", label: "Education" },
+    { id: "contact", label: "Contact" },
+  ];
+  const [active, setActive] = useState(sections[0].id);
+  useEffect(() => {
+    const handler = () => {
+      let best = sections[0].id;
+      let bestDist = Infinity;
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const dist = Math.abs(rect.top - 120);
+        if (dist < bestDist) {
+          best = s.id;
+          bestDist = dist;
+        }
+      }
+      setActive(best);
+    };
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("resize", handler);
+    return () => {
+      window.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler);
+    };
+  }, []);
   return (
-    <div className="ml-2 flex items-center gap-2">
-      <PrimaryButton href={cvHref}>
-        <Download size={14} /> CV
-      </PrimaryButton>
-      <SecondaryButton href={profile.links.github}>
-        <Github size={14} /> GitHub
-      </SecondaryButton>
-    </div>
+    <nav aria-label="Section navigation" className="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 flex-col gap-2 z-40">
+      {sections.map((s) => (
+        <motion.a
+          key={s.id}
+          href={`#${s.id}`}
+          onClick={(e) => smoothScroll(e as any, `#${s.id}`)}
+          className={`group flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs bg-white/90 backdrop-blur ${
+            active === s.id ? "border-neutral-900" : "border-neutral-200"
+          }`}
+          whileHover={{ y: -1 }}
+        >
+          <span className={`h-1.5 w-1.5 rounded-full ${active === s.id ? "bg-neutral-900" : "bg-neutral-300"}`} />
+          <span className="text-neutral-800">{s.label}</span>
+        </motion.a>
+      ))}
+    </nav>
   );
-}
-
-function NavLink({ href, children, onClick }) {
-  return (
-    <motion.a
-      href={href}
-      onClick={(e) => {
-        smoothScroll(e, href);
-        if (onClick) onClick(e);
-      }}
-      className="relative px-3 py-2 rounded-xl hover:bg-neutral-100 focus:outline-none"
-      variants={fadeIn}
-      initial="hidden"
-      animate="show"
-    >
-      {children}
-    </motion.a>
-  );
-}
-
-function smoothScroll(e, href) {
-  if (!href?.startsWith("#")) return;
-  e.preventDefault();
-  const el = document.querySelector(href);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ---------------- Hero ----------------
 function Hero() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({ target: ref as any, offset: ["start start", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
@@ -310,39 +408,30 @@ function Hero() {
   return (
     <section id="top" ref={ref} className="relative overflow-hidden pt-20 pb-12">
       <GridBG />
-      <div className="mx-auto max-w-6xl px-4 md:px-8">
+      <div className="mx-auto max-w-6xl px-4">
         <div className="grid grid-cols-1 md:grid-cols-[auto,1fr] gap-8 items-center">
           <motion.img
             src={profile.avatarUrl}
             alt={`${profile.name} avatar`}
             className="w-32 h-32 md:w-40 md:h-40 rounded-3xl ring-1 ring-neutral-200 object-cover shadow-sm"
             loading="eager"
-            style={{ y: y1, scale }}
+            style={{ y: y1 as any, scale: scale as any }}
           />
           <div>
-            <motion.h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight" style={{ y: y2 }}>
+            <motion.h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight" style={{ y: y2 as any }}>
               {profile.name}
             </motion.h1>
-            <p className="mt-2 text-base sm:text-lg text-neutral-700">{profile.headline}</p>
+            <p className="mt-2 text-lg text-neutral-700">{profile.headline}</p>
             <p className="mt-3 inline-flex items-center gap-2 text-sm text-neutral-600">
               <MapPin size={16} /> {profile.location}
             </p>
-            <p className="mt-4 max-w-3xl text-neutral-700 leading-relaxed">
-              {profile.summary}
-            </p>
+            <p className="mt-4 max-w-3xl text-neutral-700 leading-relaxed">{profile.summary}</p>
             <HeroLinks />
             <MasonrySkills />
-            <Marquee>{profile.skills}</Marquee>
             <div className="mt-6 flex flex-wrap gap-2">
-              <PrimaryButton href="#builds">
-                <Sparkles size={16} /> See my builds
+              <PrimaryButton href={profile.links.cv || "#contact"}>
+                <Download size={16} /> Download CV
               </PrimaryButton>
-              <SecondaryButton href={`mailto:${profile.links.email}`}>
-                <Mail size={16} /> Contact
-              </SecondaryButton>
-              <SecondaryButton href={profile.links.linkedin}>
-                <Linkedin size={16} /> LinkedIn
-              </SecondaryButton>
             </div>
           </div>
         </div>
@@ -351,12 +440,12 @@ function Hero() {
   );
 }
 
-function PrimaryButton({ href, children }) {
+function PrimaryButton({ href, children }: { href: string; children: React.ReactNode }) {
   const link = href === "#" ? "#contact" : href;
   return (
     <motion.a
       href={link}
-      onClick={(e) => smoothScroll(e, link)}
+      onClick={(e) => smoothScroll(e as any, link)}
       className="inline-flex items-center gap-2 rounded-2xl border border-neutral-900 bg-neutral-900 text-white px-4 py-2 hover:opacity-90"
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}
@@ -366,12 +455,12 @@ function PrimaryButton({ href, children }) {
   );
 }
 
-function SecondaryButton({ href, children }) {
+function SecondaryButton({ href, children }: { href: string; children: React.ReactNode }) {
   const link = href === "#" ? "#contact" : href;
   return (
     <motion.a
       href={link}
-      onClick={(e) => smoothScroll(e, link)}
+      onClick={(e) => smoothScroll(e as any, link)}
       className="inline-flex items-center gap-2 rounded-2xl border border-neutral-200 px-4 py-2 hover:bg-neutral-100"
       whileHover={{ y: -1 }}
       whileTap={{ scale: 0.98 }}
@@ -399,12 +488,6 @@ function HeroLinks() {
           <Linkedin size={16} />
         </IconLink>
       )}
-      {profile.links.website && <Divider />}
-      {profile.links.website && (
-        <IconLink href={profile.links.website} label="Website">
-          <Globe size={16} />
-        </IconLink>
-      )}
       {profile.links.github && <Divider />}
       {profile.links.github && (
         <IconLink href={profile.links.github} label="GitHub">
@@ -424,7 +507,7 @@ function RoleFocus() {
         variants={slideUp}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.4 }}
+        viewport={{ once: true, amount: 0.3 }}
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Latest Role" />
@@ -432,13 +515,16 @@ function RoleFocus() {
           I prioritize reliable mapping throughput: frictionless intake → processing → QA → delivery with clear ownership and metrics.
         </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <motion.div variants={slideUp} className="md:col-span-2 rounded-3xl border border-neutral-200 p-6">
+          <motion.div variants={slideUpFast} className="md:col-span-2 rounded-3xl border border-neutral-200 p-6">
             <h3 className="font-medium text-lg">
               {exp.role} · {exp.company}
             </h3>
             <p className="text-sm text-neutral-600">
               {exp.location} • {exp.start} — {exp.end}
             </p>
+            {exp.description && (
+              <p className="mt-3 text-sm text-neutral-800 leading-relaxed">{exp.description}</p>
+            )}
             <ul className="mt-4 space-y-2">
               {exp.bullets.map((b, i) => (
                 <li key={i} className="flex gap-2 text-sm text-neutral-800">
@@ -447,7 +533,7 @@ function RoleFocus() {
               ))}
             </ul>
           </motion.div>
-          <motion.div variants={slideUp} className="rounded-3xl border border-neutral-200 p-6">
+          <motion.div variants={slideUpFast} className="rounded-3xl border border-neutral-200 p-6">
             <div className="text-sm font-medium">Toolchain</div>
             <div className="mt-2 flex flex-wrap gap-2">
               {exp.stack?.map((s, i) => (
@@ -471,7 +557,7 @@ function RoleFocus() {
   );
 }
 
-// ---------------- Builds & Automation ----------------
+// ---------------- Builds & Projects (includes hardware) ----------------
 function Builds() {
   if (!Array.isArray(profile.automationTools) || !profile.automationTools.length) return null;
   return (
@@ -480,12 +566,12 @@ function Builds() {
         variants={slideUp}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 0.12 }}
         className="mx-auto max-w-6xl px-4"
       >
-        <SectionHeader title="Builds & Automation" />
+        <SectionHeader title="Builds & Projects" />
         <p className="mt-3 text-neutral-700 max-w-3xl">
-          Tools that remove manual steps and enforce consistency across mapping pipelines.
+          Software and platforms I built to remove manual work, enforce consistency, and increase throughput.
         </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {profile.automationTools.map((tool, i) => (
@@ -497,43 +583,46 @@ function Builds() {
   );
 }
 
-function AutomationCard({ tool }) {
+function statusStyles(status?: string) {
+  const s = String(status || "").toLowerCase();
+  if (s.includes("progress")) return "border-amber-300 text-amber-800 bg-amber-50";
+  if (s.includes("ship")) return "border-emerald-300 text-emerald-800 bg-emerald-50";
+  return "border-neutral-300 text-neutral-700 bg-neutral-50";
+}
+
+function AutomationCard({ tool }: { tool: any }) {
   const demoHref = tool.link && tool.link !== "#" ? tool.link : "#contact";
-  const statusClass = {
-    Shipped: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    "In Progress": "bg-amber-50 text-amber-700 border-amber-200",
-    Made: "bg-neutral-100 text-neutral-700 border-neutral-200",
-  }[tool.status] || "border-neutral-200 bg-neutral-50 text-neutral-700";
   return (
     <motion.div
-      variants={slideUp}
+      variants={slideUpFast}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true }}
+      viewport={{ once: true, amount: 0.1 }}
       className="rounded-3xl border border-neutral-200 p-6"
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="font-medium text-lg tracking-tight">{tool.title}</div>
-        <span className={`text-[10px] px-2 py-1 rounded-full border ${statusClass}`}>{tool.status}</span>
-      </div>
-      <p className="mt-2 text-sm text-neutral-700">{tool.problem}</p>
-      <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
         <div>
-          <div className="text-xs uppercase tracking-wide text-neutral-500">Approach</div>
-          <p className="mt-1 text-neutral-800">{tool.approach}</p>
+          <div className="font-medium text-lg tracking-tight">{tool.title}</div>
+          {tool.description && (
+            <p className="mt-1 text-sm text-neutral-700">{tool.description}</p>
+          )}
         </div>
-        <div className="sm:col-span-2">
-          <div className="text-xs uppercase tracking-wide text-neutral-500">Impact</div>
-          <p className="mt-1 text-neutral-800">{tool.impact}</p>
+        <span className={`text-[10px] px-2 py-1 rounded-full border ${statusStyles(tool.status)}`}>
+          {tool.status}
+        </span>
+      </div>
+      <p className="mt-3 text-sm text-neutral-700"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Problem</span><br />{tool.problem}</p>
+      <p className="mt-3 text-sm text-neutral-800"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Approach</span><br />{tool.approach}</p>
+      <p className="mt-3 text-sm text-neutral-800"><span className="uppercase text-[10px] tracking-wide text-neutral-500">Impact</span><br />{tool.impact}</p>
+      {Array.isArray(tool.stack) && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {tool.stack.map((t: string, idx: number) => (
+            <span key={idx} className="px-2 py-1 rounded-full text-[10px] border border-neutral-200">
+              {t}
+            </span>
+          ))}
         </div>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {tool.stack?.map((t, idx) => (
-          <span key={idx} className="px-2 py-1 rounded-full text-[10px] border border-neutral-200">
-            {t}
-          </span>
-        ))}
-      </div>
+      )}
       <div className="mt-4 flex gap-2">
         <SecondaryButton href={demoHref}>
           <ExternalLink size={16} /> Demo
@@ -546,9 +635,7 @@ function AutomationCard({ tool }) {
   );
 }
 
-// ---------------- Monitoring ----------------
-
-// ---------------- Analytics ----------------
+// ---------------- Analytics (card details) ----------------
 function Analytics() {
   if (!Array.isArray(profile.analytics) || !profile.analytics.length) return null;
   return (
@@ -557,26 +644,88 @@ function Analytics() {
         variants={slideUp}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Analytics Outputs" />
         <p className="mt-3 text-neutral-700 max-w-3xl">
-          Analytic products produced from aerial data.
+          Decision products derived from aerial data. Each card shows the purpose and operational impact.
         </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {profile.analytics.map((a, i) => (
+          {profile.analytics.map((an, i) => (
             <motion.div
               key={i}
-              variants={slideUp}
+              variants={slideUpFast}
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.12 }}
               className="rounded-3xl border border-neutral-200 p-6"
             >
-              <div className="font-medium text-lg tracking-tight">{a.title}</div>
-              <p className="mt-2 text-sm text-neutral-700">{a.use}</p>
-              <p className="mt-2 text-sm text-neutral-700 font-medium">Impact: {a.impact}</p>
+              <div className="font-medium text-lg tracking-tight">{an.name}</div>
+              <p className="mt-2 text-sm text-neutral-700">{an.description}</p>
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div>
+                  <div className="text-xs uppercase tracking-wide text-neutral-500">Use</div>
+                  <p className="mt-1 text-neutral-800">{an.use}</p>
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-wide text-neutral-500">Impact</div>
+                  <p className="mt-1 text-neutral-800">{an.impact}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-6 flex justify-center">
+          <SecondaryButton href="#contact">See more</SecondaryButton>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+// ---------------- Past Experience (below analytics) ----------------
+function PastExperience() {
+  const past = Array.isArray(profile.experiences) ? profile.experiences.slice(1) : [];
+  if (!past.length) return null;
+  return (
+    <section id="experience" className="py-16">
+      <motion.div
+        variants={slideUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto max-w-6xl px-4"
+      >
+        <SectionHeader title="Past Experience" />
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {past.map((exp, idx) => (
+            <motion.div
+              key={idx}
+              variants={slideUpFast}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.12 }}
+              className="rounded-3xl border border-neutral-200 p-6"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <div className="font-medium">
+                    {exp.role} <span className="text-neutral-500">· {exp.company}</span>
+                  </div>
+                  <div className="text-sm text-neutral-600">{exp.location}</div>
+                </div>
+                <div className="text-sm text-neutral-600">
+                  {exp.start} — {exp.end}
+                </div>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {(exp.bullets || []).map((b, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-neutral-800">
+                    <Check size={16} className="mt-0.5" /> {b}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </div>
@@ -594,7 +743,7 @@ function Education() {
         variants={slideUp}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.35 }}
+        viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Education" />
@@ -602,10 +751,10 @@ function Education() {
           {profile.education.map((ed, i) => (
             <motion.div
               key={i}
-              variants={slideUp}
+              variants={slideUpFast}
               initial="hidden"
               whileInView="show"
-              viewport={{ once: true }}
+              viewport={{ once: true, amount: 0.12 }}
               className="rounded-3xl border border-neutral-200 p-6"
             >
               <div className="font-medium">{ed.school}</div>
@@ -613,6 +762,39 @@ function Education() {
               <div className="mt-1 text-sm text-neutral-600">
                 {ed.start} — {ed.end}
               </div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+// ---------------- Certifications ----------------
+function Certifications() {
+  if (!Array.isArray(profile.certifications) || !profile.certifications.length) return null;
+  return (
+    <section id="certifications" className="py-16">
+      <motion.div
+        variants={slideUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto max-w-6xl px-4"
+      >
+        <SectionHeader title="Certifications" />
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {profile.certifications.map((c, i) => (
+            <motion.div
+              key={i}
+              variants={slideUpFast}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.12 }}
+              className="rounded-3xl border border-neutral-200 p-6"
+            >
+              <div className="font-medium">{c.name}</div>
+              <div className="text-sm text-neutral-600">Issued {c.issued}</div>
             </motion.div>
           ))}
         </div>
@@ -634,28 +816,27 @@ function Footer() {
       >
         <SectionHeader title="Contact" subtle />
         <div className="mt-4 grid gap-6 md:grid-cols-2">
-          <div className="space-y-2 text-sm">
-            <p>
-              Email: <a className="underline underline-offset-4" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+          <div className="space-y-3 text-sm">
+            <p className="flex items-center gap-2">
+              <Mail size={14} />
+              <a className="underline underline-offset-4" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
             </p>
             {profile.links.phone && (
-              <p>
-                Phone: <a className="underline underline-offset-4" href={`tel:${profile.links.phone}`}>{profile.links.phone}</a>
+              <p className="flex items-center gap-2">
+                <Phone size={14} />
+                <a className="underline underline-offset-4" href={`tel:${profile.links.phone}`}>{profile.links.phone}</a>
               </p>
             )}
             {profile.links.linkedin && (
-              <p>
-                LinkedIn: <a className="underline underline-offset-4" href={profile.links.linkedin}>linkedin.com/in/…</a>
-              </p>
-            )}
-            {profile.links.website && (
-              <p>
-                Website: <a className="underline underline-offset-4" href={profile.links.website}>{profile.links.website}</a>
+              <p className="flex items-center gap-2">
+                <Linkedin size={14} />
+                <a className="underline underline-offset-4" href={profile.links.linkedin}>linkedin.com/in/mauliyogi</a>
               </p>
             )}
             {profile.links.github && (
-              <p>
-                GitHub: <a className="underline underline-offset-4" href={profile.links.github}>{profile.links.github}</a>
+              <p className="flex items-center gap-2">
+                <Github size={14} />
+                <a className="underline underline-offset-4" href={profile.links.github}>{profile.links.github}</a>
               </p>
             )}
           </div>
@@ -683,12 +864,12 @@ function Divider() {
   return <span className="mx-1.5 h-3 w-px bg-neutral-300 inline-block" aria-hidden />;
 }
 
-function IconLink({ href, label, children }) {
+function IconLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   const link = href === "#" ? "#contact" : href;
   return (
     <motion.a
       href={link}
-      onClick={(e) => smoothScroll(e, link)}
+      onClick={(e) => smoothScroll(e as any, link)}
       className="inline-flex items-center gap-1 hover:underline underline-offset-4"
       variants={fadeIn}
       initial="hidden"
@@ -701,7 +882,7 @@ function IconLink({ href, label, children }) {
   );
 }
 
-function FancyInput(props) {
+function FancyInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <motion.input
       {...props}
@@ -714,7 +895,7 @@ function FancyInput(props) {
   );
 }
 
-function FancyTextarea(props) {
+function FancyTextarea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <motion.textarea
       {...props}
@@ -727,12 +908,12 @@ function FancyTextarea(props) {
   );
 }
 
-function SectionHeader({ title, subtle }) {
+function SectionHeader({ title, subtle }: { title: string; subtle?: boolean }) {
   return (
-    <div className="relative">
+    <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="relative">
       <h2 className={`text-xl font-semibold tracking-tight`}>{title}</h2>
       {!subtle && <span className="block h-px w-24 bg-neutral-900 mt-1" />}
-    </div>
+    </motion.div>
   );
 }
 
@@ -745,8 +926,6 @@ function GridBG() {
 }
 
 function Grid() {
-  const rows = new Array(20).fill(0);
-  const cols = new Array(16).fill(0);
   return (
     <div className="absolute inset-0 opacity-[0.06]">
       <div
@@ -758,7 +937,7 @@ function Grid() {
         }}
       />
       <div className="absolute inset-0 [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]" />
-      <div className="sr-only">{rows.length * cols.length} decorative grid dots</div>
+      <div className="sr-only">decorative grid</div>
     </div>
   );
 }
@@ -778,7 +957,7 @@ function generateNoiseSVG() {
   const rects = new Array(80)
     .fill(0)
     .map(
-      (_, i) =>
+      (_: any, i: number) =>
         `<rect x="${(i * 37) % 300}" y="${(i * 91) % 150}" width="2" height="2" fill="black" opacity="${
           0.03 + ((i * seed) % 7) / 100
         }"/>`
@@ -810,59 +989,11 @@ function MasonrySkills() {
   );
 }
 
-function Marquee({ children }) {
-  const items = Array.isArray(children) ? children : [children];
-  return (
-    <div className="relative mt-8 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-      <motion.div className="flex gap-8 whitespace-nowrap py-3 px-4" animate={{ x: [0, -400] }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }}>
-        {items.concat(items).map((it, i) => (
-          <span key={i} className="text-xs opacity-80">
-            {String(it)}
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}
-
-function Tilt({ children }) {
-  const ref = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-50, 50], [8, -8]);
-  const rotateY = useTransform(x, [-50, 50], [-8, 8]);
-  const springX = useSpring(rotateX, { stiffness: 200, damping: 20 });
-  const springY = useSpring(rotateY, { stiffness: 200, damping: 20 });
-  function onMove(e) {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    const px = e.clientX - rect.left - rect.width / 2;
-    const py = e.clientY - rect.top - rect.height / 2;
-    x.set(px);
-    y.set(py);
-  }
-  function onLeave() {
-    x.set(0);
-    y.set(0);
-  }
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ rotateX: springX, rotateY: springY, transformStyle: "preserve-3d" }}
-      className="[perspective:1000px]"
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 function CursorSpotlight() {
   const r = 160;
   const [pos, setPos] = useState({ x: -9999, y: -9999 });
   useEffect(() => {
-    const onMove = (e) => setPos({ x: e.clientX, y: e.clientY });
+    const onMove = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
     window.addEventListener("mousemove", onMove);
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
@@ -878,15 +1009,15 @@ function CursorSpotlight() {
 }
 
 // ------------- Magnetic component -------------
-function Magnetic({ children, strength = 14, radius = 80 }) {
+function Magnetic({ children, strength = 14, radius = 80 }: { children: React.ReactNode; strength?: number; radius?: number }) {
   const prefersReduced = useReducedMotion();
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 300, damping: 20, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 300, damping: 20, mass: 0.4 });
+  const sx = useSpring(x, { stiffness: 300, damping: 20, mass: 0.4 } as any);
+  const sy = useSpring(y, { stiffness: 300, damping: 20, mass: 0.4 } as any);
 
-  function onMove(e) {
+  function onMove(e: React.MouseEvent<HTMLDivElement>) {
     if (prefersReduced) return;
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
@@ -897,55 +1028,67 @@ function Magnetic({ children, strength = 14, radius = 80 }) {
     const dist = Math.hypot(dx, dy);
     const within = dist < radius;
     if (!within) {
-      x.set(0);
-      y.set(0);
+      (x as any).set(0);
+      (y as any).set(0);
       return;
     }
     const ratio = 1 - dist / radius;
-    x.set(((dx / dist) || 0) * strength * ratio);
-    y.set(((dy / dist) || 0) * strength * ratio);
+    (x as any).set(((dx / dist) || 0) * strength * ratio);
+    (y as any).set(((dy / dist) || 0) * strength * ratio);
   }
 
   function onLeave() {
-    x.set(0);
-    y.set(0);
+    (x as any).set(0);
+    (y as any).set(0);
   }
 
   return (
     <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="inline-block">
-      <motion.div style={{ x: sx, y: sy }}>{children}</motion.div>
+      <motion.div style={{ x: sx as any, y: sy as any }}>{children}</motion.div>
     </div>
   );
 }
 
+// ------------- Utils -------------
+function smoothScroll(e: React.MouseEvent<HTMLElement, MouseEvent>, href: string) {
+  if (!href?.startsWith("#")) return; // allow normal links
+  e.preventDefault();
+  const el = document.querySelector(href);
+  if (el) (el as HTMLElement).scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 // ------------- Smoke tests (console) -------------
-function __assert(cond, msg) {
+function __assert(cond: any, msg: string) {
   if (cond) console.log("✓", msg);
   else console.error("✗", msg);
 }
 
 function __runSmokeTests() {
   try {
-    __assert(!!motion && typeof motion.div === "function", "framer-motion available or safely shimmed");
+    __assert(!!motion && typeof (motion as any).div === "function", "framer-motion available or safely shimmed");
+    __assert(typeof (motion as any).img === "function", "motion.img available");
     __assert(typeof Magnetic === "function", "Magnetic component defined");
     __assert(typeof Mail === "function" && typeof ExternalLink === "function", "lucide-react icons available");
     __assert(typeof profile.name === "string" && profile.name.length > 0, "profile.name present");
 
-    __assert(Array.isArray(profile.automationTools) && profile.automationTools.length >= 3, "automation tools present");
-    const okAuto = profile.automationTools.every(
+    __assert(Array.isArray(profile.automationTools) && profile.automationTools.length >= 5, "automation tools present incl. hardware");
+    const okAuto = (profile.automationTools as any[]).every(
       (a) => a && typeof a.title === "string" && typeof a.problem === "string" && typeof a.approach === "string" && typeof a.impact === "string"
     );
     __assert(okAuto, "automation tool fields valid with problem/approach/impact");
 
-    __assert(Array.isArray(profile.analytics) && profile.analytics.length >= 3, "analytics items present");
-    const okAnalytics = profile.analytics.every(
-      (a) => a && typeof a.title === "string" && typeof a.use === "string" && typeof a.impact === "string"
-    );
-    __assert(okAnalytics, "analytics fields valid with use/impact");
+    __assert(Array.isArray(profile.analytics) && profile.analytics.length >= 3, "analytics cards present");
 
-    // Buttons wired
-    const fallbackOk = (href) => href === "#" || href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
-    __assert(fallbackOk(profile.links.cv ?? "#"), "CV link has valid scheme or fallback");
+    if (typeof document !== 'undefined') {
+      __assert(!!document.querySelector('nav[aria-label="Section navigation"]'), "floating side navbar present");
+      __assert(!!document.getElementById('header-title') && document.getElementById('header-title')!.textContent!.toUpperCase().includes('PORTOFOLIO'), 'header title is PORTOFOLIO');
+      __assert(getComputedStyle(document.documentElement).scrollBehavior === 'smooth', 'smooth scroll enabled');
+      ['role','builds','analytics','experience','education','contact'].forEach(id => {
+        __assert(!!document.getElementById(id), `section #${id} exists`);
+      });
+    }
+
+    __assert((slideUpFast as any).show.transition.duration <= 0.25, "fast card animation ≤ 0.25s");
   } catch (e) {
     console.error("Smoke tests error", e);
   }
