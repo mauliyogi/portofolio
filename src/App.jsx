@@ -10,7 +10,6 @@ import {
   ExternalLink,
   Check,
   Sparkles,
-  MoveRight,
   Menu,
   Download,
 } from "lucide-react";
@@ -80,15 +79,37 @@ const profile = {
         "Analyze outputs to support management decisions.",
         "Assemble and maintain UAV platforms.",
         "Own spatial data QA and delivery to stakeholders.",
+        "Built in‑house automation tools: Batch Geotagger, Metashape importer, Spray planner.",
       ],
       stack: ["UAV", "Metashape", "ArcMap", "Mission Planner", "Python"],
       impact: [
         "Reduced geotag/import prep from hours to minutes via automation.",
         "Improved geotag accuracy by auto‑trimming off‑mission test frames.",
+        "Delivered custom scripts adopted across plantation teams.",
       ],
     },
   ],
   automationTools: [
+    {
+      title: "Fixed‑Wing Mapping UAV",
+      stack: ["Custom Build", "Pixhawk"],
+      status: "Shipped",
+      problem: "Needed efficient coverage of large plantation blocks.",
+      approach:
+        "Designed long‑endurance airframe with Pixhawk autopilot and quick‑swap camera bay.",
+      impact: "Maps ~250 ha per flight, cutting required sorties for estate surveys.",
+      link: "#",
+    },
+    {
+      title: "Spraying Drone",
+      stack: ["Custom Build", "PX4", "10 L tank"],
+      status: "Shipped",
+      problem: "Manual spot spraying wastes chemicals and time.",
+      approach:
+        "Built quadcopter with pump and waypoint‑controlled valves for targeted application.",
+      impact: "Enables precise treatment with reduced chemical use.",
+      link: "#",
+    },
     {
       title: "Batch Geotagger",
       stack: ["Python", "Standalone EXE"],
@@ -138,37 +159,29 @@ const profile = {
       impact: "Rapid code creation for verified map workflows.",
       link: "#",
     },
+  ],
+  analytics: [
     {
-      title: "UAV Monitoring System",
-      stack: ["AI", "Web"],
-      status: "In Progress",
-      problem: "No unified tracking for flights, processing, and outputs.",
-      approach:
-        "Asset registry, flight‑log ingestion, processing pipelines, QA flags, alerts, dashboards. AI to summarize runs and suggest fixes.",
-      impact: "End‑to‑end traceability and quicker incident recovery.",
-      link: "#",
+      title: "Land use",
+      use: "Classify crop, water, and infrastructure for planning.",
+      impact: "Supports estate allocation decisions.",
+    },
+    {
+      title: "Contour",
+      use: "Derive elevation lines from UAV DEM.",
+      impact: "Guides drainage and road design.",
+    },
+    {
+      title: "Slope",
+      use: "Compute slope percentage across terrain.",
+      impact: "Highlights erosion risk zones.",
+    },
+    {
+      title: "Flood",
+      use: "Model water accumulation from elevation and rainfall.",
+      impact: "Identifies flood‑prone areas for mitigation.",
     },
   ],
-  hardware: [
-    {
-      name: "Fixed‑Wing Mapping UAV",
-      specs: [
-        "~50 min flight (30% reserve)",
-        "~250 ha coverage per flight",
-        "35 km max distance",
-        "12 km telemetry (flat)",
-      ],
-    },
-    {
-      name: "Spraying Drone",
-      specs: [
-        "~20 min flight",
-        "10 L capacity",
-        "Spot spraying for precision and reduced loss",
-      ],
-    },
-  ],
-  analytics: ["Thematic", "Land use", "Contour", "Slope", "Flood"],
   education: [
     {
       school: "Universitas Terbuka",
@@ -204,10 +217,8 @@ export default function App() {
       <Header />
       <Hero />
       <RoleFocus />
-      <Builds />
-      <Monitoring />
-      <Hardware />
       <Analytics />
+      <Builds />
       <Education />
       <Footer />
       <CursorSpotlight />
@@ -238,9 +249,8 @@ function Header() {
           className={`${menuOpen ? 'flex flex-col absolute top-full left-0 w-full bg-white border-b border-neutral-200 px-4 py-2' : 'hidden'} md:static md:flex md:flex-row md:items-center md:gap-1 text-sm`}
         >
           <NavLink href="#role" onClick={() => setMenuOpen(false)}>Role</NavLink>
+          <NavLink href="#analytics" onClick={() => setMenuOpen(false)}>Analytics</NavLink>
           <NavLink href="#builds" onClick={() => setMenuOpen(false)}>Builds</NavLink>
-          <NavLink href="#monitoring" onClick={() => setMenuOpen(false)}>Monitoring</NavLink>
-          <NavLink href="#hardware" onClick={() => setMenuOpen(false)}>Hardware</NavLink>
           <NavLink href="#education" onClick={() => setMenuOpen(false)}>Education</NavLink>
           <NavLink href="#contact" onClick={() => setMenuOpen(false)}>Contact</NavLink>
           <CTAButtons />
@@ -489,6 +499,11 @@ function Builds() {
 
 function AutomationCard({ tool }) {
   const demoHref = tool.link && tool.link !== "#" ? tool.link : "#contact";
+  const statusClass = {
+    Shipped: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    "In Progress": "bg-amber-50 text-amber-700 border-amber-200",
+    Made: "bg-neutral-100 text-neutral-700 border-neutral-200",
+  }[tool.status] || "border-neutral-200 bg-neutral-50 text-neutral-700";
   return (
     <motion.div
       variants={slideUp}
@@ -499,7 +514,7 @@ function AutomationCard({ tool }) {
     >
       <div className="flex items-center justify-between gap-3">
         <div className="font-medium text-lg tracking-tight">{tool.title}</div>
-        <span className="text-[10px] px-2 py-1 rounded-full border border-neutral-200">{tool.status}</span>
+        <span className={`text-[10px] px-2 py-1 rounded-full border ${statusClass}`}>{tool.status}</span>
       </div>
       <p className="mt-2 text-sm text-neutral-700">{tool.problem}</p>
       <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
@@ -532,109 +547,6 @@ function AutomationCard({ tool }) {
 }
 
 // ---------------- Monitoring ----------------
-function Monitoring() {
-  const monitoring = profile.automationTools.find((t) => t.title === "UAV Monitoring System");
-  if (!monitoring) return null;
-  return (
-    <section id="monitoring" className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.4 }}
-        className="mx-auto max-w-6xl px-4"
-      >
-        <SectionHeader title="AI & Monitoring" />
-        <p className="mt-3 text-neutral-700 max-w-3xl">
-          Designing an operations layer that tracks flights, assets, processing, QA, and outputs with clear alerts and summaries.
-        </p>
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <motion.div variants={slideUp} className="md:col-span-2 rounded-3xl border border-neutral-200 p-6">
-            <h3 className="font-medium text-lg">
-              {monitoring.title}
-              <span className="text-[10px] align-middle px-2 py-1 ml-2 rounded-full border border-neutral-200">
-                {monitoring.status}
-              </span>
-            </h3>
-            <p className="mt-2 text-sm text-neutral-700">{monitoring.approach}</p>
-            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <Feature title="Asset registry" />
-              <Feature title="Flight log ingestion" />
-              <Feature title="Processing pipelines (geotag, import, orthomosaic)" />
-              <Feature title="QA flags and alerts" />
-              <Feature title="Map outputs + deliverables" />
-              <Feature title="Dashboards and status views" />
-              <Feature title="AI summaries and fix suggestions" />
-            </div>
-          </motion.div>
-          <motion.div variants={slideUp} className="rounded-3xl border border-neutral-200 p-6">
-            <div className="text-sm font-medium">Why AI</div>
-            <ul className="mt-2 space-y-1 text-sm text-neutral-700">
-              <li className="flex gap-2">
-                <Check size={14} className="mt-0.5" /> Faster coding with codegen and refactors.
-              </li>
-              <li className="flex gap-2">
-                <Check size={14} className="mt-0.5" /> Detect anomalies in logs and imagery.
-              </li>
-              <li className="flex gap-2">
-                <Check size={14} className="mt-0.5" /> Auto‑summarize runs for managers.
-              </li>
-              <li className="flex gap-2">
-                <Check size={14} className="mt-0.5" /> Recommend next actions when steps fail.
-              </li>
-            </ul>
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-function Feature({ title }) {
-  return <div className="rounded-xl border border-neutral-200 p-3 text-sm">{title}</div>;
-}
-
-// ---------------- Hardware ----------------
-function Hardware() {
-  if (!Array.isArray(profile.hardware) || !profile.hardware.length) return null;
-  return (
-    <section id="hardware" className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.35 }}
-        className="mx-auto max-w-6xl px-4"
-      >
-        <SectionHeader title="Hardware" />
-        <p className="mt-3 text-neutral-700 max-w-3xl">
-          Endurance and precision platforms tailored for mapping and spray missions.
-        </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {profile.hardware.map((h, i) => (
-            <motion.div
-              key={i}
-              variants={slideUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="rounded-3xl border border-neutral-200 p-6"
-            >
-              <div className="font-medium">{h.name}</div>
-              <ul className="mt-3 space-y-1 text-sm text-neutral-700">
-                {h.specs?.map((s, idx) => (
-                  <li key={idx} className="flex gap-2">
-                    <Check size={14} className="mt-0.5" /> {s}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-}
 
 // ---------------- Analytics ----------------
 function Analytics() {
@@ -652,18 +564,20 @@ function Analytics() {
         <p className="mt-3 text-neutral-700 max-w-3xl">
           Analytic products produced from aerial data.
         </p>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {profile.analytics.map((a, i) => (
-            <motion.span
+            <motion.div
               key={i}
-              variants={fadeIn}
+              variants={slideUp}
               initial="hidden"
               whileInView="show"
               viewport={{ once: true }}
-              className="px-2 py-1 rounded-full text-xs border border-neutral-200"
+              className="rounded-3xl border border-neutral-200 p-6"
             >
-              {a}
-            </motion.span>
+              <div className="font-medium text-lg tracking-tight">{a.title}</div>
+              <p className="mt-2 text-sm text-neutral-700">{a.use}</p>
+              <p className="mt-2 text-sm text-neutral-700 font-medium">Impact: {a.impact}</p>
+            </motion.div>
           ))}
         </div>
       </motion.div>
@@ -1023,8 +937,11 @@ function __runSmokeTests() {
     );
     __assert(okAuto, "automation tool fields valid with problem/approach/impact");
 
-    __assert(Array.isArray(profile.hardware) && profile.hardware.length >= 1, "hardware list present");
-    __assert(Array.isArray(profile.analytics) && profile.analytics.length >= 3, "analytics tags present");
+    __assert(Array.isArray(profile.analytics) && profile.analytics.length >= 3, "analytics items present");
+    const okAnalytics = profile.analytics.every(
+      (a) => a && typeof a.title === "string" && typeof a.use === "string" && typeof a.impact === "string"
+    );
+    __assert(okAnalytics, "analytics fields valid with use/impact");
 
     // Buttons wired
     const fallbackOk = (href) => href === "#" || href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
