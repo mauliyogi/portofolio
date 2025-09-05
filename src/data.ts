@@ -150,6 +150,7 @@ export const profile = {
       approach:
         "I built a web app to batch create and download QR codes for asset tagging.",
       impact: "Speeds up labeling for large inventories.",
+      description: "Web tool to generate and download QR codes in bulk.",
       link: "#",
     },
     // Software builds — made by me
@@ -161,6 +162,7 @@ export const profile = {
       approach:
         "I built a tool that scans mission folders (F1, F2, …), pairs photos with BIN logs, detects CAM vs photo mismatch, trims early test shots, and exports clean CSV for Metashape.",
       impact: "Cuts prep from ~1–2h to ~5–10m. Fewer bad tags and rework.",
+      description: "Scans mission folders and BIN logs to produce clean geotag CSVs.",
       link: "#",
     },
     {
@@ -171,6 +173,7 @@ export const profile = {
       approach:
         "I wrote a plugin that creates chunks per flight, attaches reference CSV, maps XYZ/Yaw/Pitch/Roll, auto‑names chunks, and saves the project.",
       impact: "Removes repetitive import work and naming mistakes.",
+      description: "Plugin to batch import flights and references into Metashape projects.",
       link: "#",
     },
     {
@@ -181,6 +184,7 @@ export const profile = {
       approach:
         "I automated ECW‑driven templates: parse ECW filename → load required SHPs → apply symbology/labels/queries → set MXD name → export.",
       impact: "Standardized deliverables and faster CMF turnaround.",
+      description: "ArcMap plugin that loads overlays and exports CarryMap automatically.",
       link: "#",
     },
     {
@@ -191,6 +195,7 @@ export const profile = {
       approach:
         "Generates Mission Planner .waypoints with servo control to target spray zones.",
       impact: "Improves accuracy and reduces spray time.",
+      description: "Tool to create waypoint files for targeted spray missions.",
     },
   ],
   analytics: [

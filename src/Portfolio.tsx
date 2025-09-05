@@ -170,7 +170,6 @@ function Hero() {
               <MapPin size={16} /> {profile.location}
             </p>
             <p className="mt-4 max-w-3xl text-neutral-700 leading-relaxed">{profile.summary}</p>
-            <HeroLinks />
             <MasonrySkills />
             <div className="mt-6 flex flex-wrap gap-2">
               <PrimaryButton href={profile.links.cv || "#contact"}>
@@ -180,6 +179,7 @@ function Hero() {
                 <Sparkles size={16} /> Contact
               </PrimaryButton>
             </div>
+            <HeroLinks />
           </div>
         </div>
       </div>
@@ -204,7 +204,7 @@ function PrimaryButton({ href, children }: { href: string; children: React.React
 
 function HeroLinks() {
   return (
-    <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-neutral-700">
+    <div className="mt-5 flex flex-wrap items-center gap-3 justify-start text-sm text-neutral-700">
       <IconLink href={`mailto:${profile.links.email}`} label={profile.links.email}>
         <Mail size={16} />
       </IconLink>
@@ -454,7 +454,22 @@ function Footer() {
           </form>
         </div>
       </motion.div>
-      <p className="mt-6 text-xs text-neutral-500">
+      <div className="mt-6 flex gap-4">
+        <a href={`mailto:${profile.links.email}`} aria-label="Email">
+          <Mail size={16} />
+        </a>
+        {profile.links.linkedin && (
+          <a href={profile.links.linkedin} aria-label="LinkedIn">
+            <Linkedin size={16} />
+          </a>
+        )}
+        {profile.links.github && (
+          <a href={profile.links.github} aria-label="GitHub">
+            <Github size={16} />
+          </a>
+        )}
+      </div>
+      <p className="mt-2 text-xs text-neutral-500">
         © {new Date().getFullYear()} {profile.name}. Built with React + Tailwind + Framer Motion.
       </p>
     </footer>
