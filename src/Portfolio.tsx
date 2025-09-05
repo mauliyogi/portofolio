@@ -4,7 +4,6 @@ import {
   Mail,
   Linkedin,
   MapPin,
-  Phone,
   Github,
   Check,
   Sparkles,
@@ -158,7 +157,7 @@ function Hero() {
           <motion.img
             src={profile.avatarUrl}
             alt={`${profile.name} avatar`}
-            className="w-32 h-32 md:w-40 md:h-40 rounded-3xl ring-1 ring-neutral-200 object-cover shadow-sm"
+            className="w-48 h-48 md:w-60 md:h-60 rounded-3xl ring-1 ring-neutral-200 object-cover shadow-sm"
             loading="eager"
             style={{ y: y1 as any, scale: scale as any }}
           />
@@ -176,6 +175,9 @@ function Hero() {
             <div className="mt-6 flex flex-wrap gap-2">
               <PrimaryButton href={profile.links.cv || "#contact"}>
                 <Download size={16} /> Download CV
+              </PrimaryButton>
+              <PrimaryButton href="#contact">
+                <Sparkles size={16} /> Contact
               </PrimaryButton>
             </div>
           </div>
@@ -206,12 +208,6 @@ function HeroLinks() {
       <IconLink href={`mailto:${profile.links.email}`} label={profile.links.email}>
         <Mail size={16} />
       </IconLink>
-      {profile.links.phone && <Divider />}
-      {profile.links.phone && (
-        <IconLink href={`tel:${profile.links.phone}`} label={profile.links.phone}>
-          <Phone size={16} />
-        </IconLink>
-      )}
       {profile.links.linkedin && <Divider />}
       {profile.links.linkedin && (
         <IconLink href={profile.links.linkedin} label="LinkedIn">
@@ -301,6 +297,9 @@ function PastExperience() {
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Past Experience" />
+        <p className="mt-2 text-neutral-600 max-w-3xl">
+          Roles I've held prior to my current position.
+        </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {past.map((exp, idx) => (
             <motion.div
@@ -350,6 +349,9 @@ function Education() {
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Education" />
+        <p className="mt-2 text-neutral-600 max-w-3xl">
+          Formal training that built my foundation in language and IT.
+        </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {profile.education.map((ed, i) => (
             <motion.div
@@ -386,6 +388,9 @@ function Certifications() {
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Certifications" />
+        <p className="mt-2 text-neutral-600 max-w-3xl">
+          Credentials that validate my expertise.
+        </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {profile.certifications.map((c, i) => (
             <motion.div
@@ -424,12 +429,6 @@ function Footer() {
               <Mail size={14} />
               <a className="underline underline-offset-4" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
             </p>
-            {profile.links.phone && (
-              <p className="flex items-center gap-2">
-                <Phone size={14} />
-                <a className="underline underline-offset-4" href={`tel:${profile.links.phone}`}>{profile.links.phone}</a>
-              </p>
-            )}
             {profile.links.linkedin && (
               <p className="flex items-center gap-2">
                 <Linkedin size={14} />

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Search, SunMoon } from "lucide-react";
+import { profile } from "./data";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -26,26 +27,32 @@ export default function Layout() {
       <ScrollToTop />
       <header className="sticky top-0 z-50 bg-white border-b border-neutral-200">
         <motion.div style={{ width }} className="h-0.5 bg-neutral-900" />
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between relative">
           <div className="flex items-center">
             <input
               type="search"
               placeholder="Search posts"
               aria-label="Search posts"
-              className="px-2 py-1 border rounded-l"
+              className="h-9 px-3 border rounded-l"
             />
             <button
               type="button"
               aria-label="Start search"
-              className="px-2 py-1 border border-l-0 rounded-r"
+              className="h-9 px-3 border border-l-0 rounded-r"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-5 h-5" />
             </button>
           </div>
+          <Link
+            to="/"
+            className="absolute left-1/2 -translate-x-1/2 font-semibold"
+          >
+            {profile.name}
+          </Link>
           <nav className="flex items-center gap-6 text-sm">
             <Link to="/projects">Project</Link>
             <Link to="/blog">Blog</Link>
-            <Link to="/">About</Link>
+            <Link to="/about">About</Link>
             <button
               type="button"
               aria-label="Toggle theme"
