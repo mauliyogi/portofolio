@@ -77,7 +77,6 @@ export default function Portfolio() {
   return (
     <main className="bg-white text-neutral-900 min-h-screen">
       <Noise />
-      <Header />
       <Hero />
       <RoleFocus />
       <Builds />
@@ -89,20 +88,6 @@ export default function Portfolio() {
       <CursorSpotlight />
       <SideNav />
     </main>
-  );
-}
-
-// ---------------- Header ----------------
-function Header() {
-  const { scrollYProgress } = useScroll();
-  const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-  return (
-    <div className="sticky top-0 z-50 bg-white/85 backdrop-blur border-b border-neutral-200">
-      <motion.div style={{ width }} className="h-0.5 bg-neutral-900" />
-      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-center">
-        <div id="header-title" className="font-semibold tracking-widest text-xs md:text-sm">PORTOFOLIO</div>
-      </div>
-    </div>
   );
 }
 
@@ -845,7 +830,7 @@ function __runSmokeTests() {
 
     if (typeof document !== 'undefined') {
       __assert(!!document.querySelector('nav[aria-label="Section navigation"]'), "floating side navbar present");
-      __assert(!!document.getElementById('header-title') && document.getElementById('header-title')!.textContent!.toUpperCase().includes('PORTOFOLIO'), 'header title is PORTOFOLIO');
+      __assert(!!document.querySelector('input[type="search"]'), 'search bar present');
       __assert(getComputedStyle(document.documentElement).scrollBehavior === 'smooth', 'smooth scroll enabled');
       ['role','builds','analytics','experience','education','contact'].forEach(id => {
         __assert(!!document.getElementById(id), `section #${id} exists`);

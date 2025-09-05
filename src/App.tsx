@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Portfolio from "./Portfolio";
 import Projects from "./Projects";
-import Notes from "./Notes";
+import Blog from "./Blog";
 
 export default function App() {
   return (
@@ -12,7 +12,7 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Portfolio />} />
           <Route path="projects" element={<Projects />} />
-          <Route path="notes" element={<Notes />} />
+          <Route path="blog" element={<Blog />} />
         </Route>
       </Routes>
     </BrowserRouter>
