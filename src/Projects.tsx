@@ -35,7 +35,7 @@ export default function Projects() {
               <div className="flex gap-2 pt-2">
                 <a
                   className="px-3 py-1 rounded border border-neutral-900 bg-neutral-900 text-white text-sm"
-                  href={b.link || "#contact"}
+                  href={b.link || "/#contact"}
                 >
                   Demo
                 </a>

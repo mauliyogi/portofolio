@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Search, SunMoon } from "lucide-react";
 import { profile } from "./data";
 
 function ScrollToTop() {
@@ -22,44 +21,37 @@ function ScrollToTop() {
 export default function Layout() {
   const { scrollYProgress } = useScroll();
   const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const location = useLocation();
+  const contactHref = location.pathname === "/" ? "#contact" : "/#contact";
+  const handleContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (contactHref === "#contact") {
+      e.preventDefault();
+      const el = document.querySelector("#contact");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
   return (
     <>
       <ScrollToTop />
       <header className="sticky top-0 z-50 bg-white border-b border-neutral-200">
         <motion.div style={{ width }} className="h-0.5 bg-neutral-900" />
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between relative">
-          <div className="flex items-center">
-            <input
-              type="search"
-              placeholder="Search posts"
-              aria-label="Search posts"
-              className="h-9 px-3 border rounded-l"
-            />
-            <button
-              type="button"
-              aria-label="Start search"
-              className="h-9 px-3 border border-l-0 rounded-r"
-            >
-              <Search className="w-5 h-5" />
-            </button>
-          </div>
-          <Link
-            to="/"
-            className="absolute left-1/2 -translate-x-1/2 font-semibold"
-          >
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <Link to="/" className="font-semibold">
             {profile.name}
           </Link>
           <nav className="flex items-center gap-6 text-sm">
-            <Link to="/projects">Project</Link>
-            <Link to="/blog">Blog</Link>
-            <Link to="/about">About</Link>
-            <button
-              type="button"
-              aria-label="Toggle theme"
-              className="p-2 border rounded"
+            <Link to="/">About</Link>
+            <Link to="/projects">Projects</Link>
+            <Link to="/notes">Notes</Link>
+            <a href={contactHref} onClick={handleContact}>
+              Contact
+            </a>
+            <a
+              href={profile.links.cv || "#"}
+              className="px-3 py-1 rounded border border-neutral-900 bg-neutral-900 text-white"
             >
-              <SunMoon className="w-4 h-4" />
-            </button>
+              Download CV
+            </a>
           </nav>
         </div>
       </header>

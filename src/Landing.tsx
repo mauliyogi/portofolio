@@ -28,7 +28,7 @@ function Hero() {
             <PrimaryButton href={profile.links.cv || "#"}>
               <Download size={16} /> Download CV
             </PrimaryButton>
-            <PrimaryButton href="/about#contact">
+            <PrimaryButton href="/#contact">
               <Mail size={16} /> Contact Me
             </PrimaryButton>
           </div>
@@ -86,7 +86,7 @@ function BlogSection() {
           ))}
         </div>
         <div className="mt-6 text-center">
-          <Link to="/blog" className="underline font-medium">
+          <Link to="/notes" className="underline font-medium">
             See more
           </Link>
         </div>

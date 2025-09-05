@@ -9,7 +9,7 @@ import {
   Sparkles,
   Download,
 } from "lucide-react";
-import { profile } from "./data";
+import { profile, builds, analytics } from "./data";
 
 // ---- Framer Motion robust shim ----
 function createMotionShim() {
@@ -77,6 +77,8 @@ export default function Portfolio() {
       <Noise />
       <Hero />
       <RoleFocus />
+      <BuildsProjects />
+      <AnalyticsSection />
       <PastExperience />
       <Education />
       <Certifications />
@@ -91,6 +93,8 @@ export default function Portfolio() {
 function SideNav() {
   const sections = [
     { id: "role", label: "Role" },
+    { id: "builds", label: "Builds & Projects" },
+    { id: "analytics", label: "Analytics" },
     { id: "experience", label: "Experience" },
     { id: "education", label: "Education" },
     { id: "certifications", label: "Certifications" },
@@ -710,4 +714,64 @@ function __runSmokeTests() {
 
 if (typeof window !== "undefined") {
   setTimeout(__runSmokeTests, 0);
+}
+
+// ---------------- Builds & Projects ----------------
+function BuildsProjects() {
+  return (
+    <section id="builds" className="py-16 bg-neutral-50">
+      <motion.div
+        variants={slideUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto max-w-6xl px-4"
+      >
+        <SectionHeader title="Builds & Projects" />
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {builds.map((b, i) => (
+            <motion.div
+              key={i}
+              variants={slideUpFast}
+              className="rounded-3xl border border-neutral-200 p-6 bg-white"
+            >
+              <div className="font-medium">{b.title}</div>
+              <p className="mt-2 text-sm text-neutral-600">
+                {b.description || b.problem}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
+// ---------------- Analytics ----------------
+function AnalyticsSection() {
+  return (
+    <section id="analytics" className="py-16">
+      <motion.div
+        variants={slideUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        className="mx-auto max-w-6xl px-4"
+      >
+        <SectionHeader title="Analytics" />
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {analytics.map((a, i) => (
+            <motion.div
+              key={i}
+              variants={slideUpFast}
+              className="rounded-3xl border border-neutral-200 p-6"
+            >
+              <div className="font-medium">{a.title}</div>
+              <p className="mt-2 text-sm text-neutral-600">{a.description}</p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
 }
