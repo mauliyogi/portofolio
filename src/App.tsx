@@ -19,13 +19,12 @@ const profile = {
   name: "Mauli Yogi",
   headline: "UAV & GIS Specialist",
   summary:
-    "UAV operations and GIS analysis specialist. I also leverage AI to build and code automation that simplifies workflows and improves traceability across mapping pipelines.",
+    "UAV operations and GIS analysis. I also leverage AI to build and code automation that simplifies workflows and improves traceability across mapping pipelines.",
   location: "Central Kalimantan, Indonesia",
   avatarUrl:
     "https://api.dicebear.com/9.x/initials/svg?seed=Mauli%20Yogi&scale=80&fontWeight=700&backgroundType=gradientLinear",
   links: {
     email: "mauliyogi@gmail.com",
-    phone: "+62 821-5483-4015",
     linkedin: "https://www.linkedin.com/in/mauliyogi",
     github: "https://github.com/mauliyogi",
     cv: "#", // replace with a real file
@@ -43,7 +42,6 @@ const profile = {
     "TypeScript",
     "Automation",
     "LLM",
-    "Remote Sensing",
   ],
   experiences: [
     {
@@ -436,12 +434,6 @@ function HeroLinks() {
       <IconLink href={`mailto:${profile.links.email}`} label={profile.links.email}>
         <Mail size={16} />
       </IconLink>
-      {profile.links.phone && <Divider />}
-      {profile.links.phone && (
-        <IconLink href={`tel:${profile.links.phone}`} label={profile.links.phone}>
-          <Phone size={16} />
-        </IconLink>
-      )}
       {profile.links.linkedin && <Divider />}
       {profile.links.linkedin && (
         <IconLink href={profile.links.linkedin} label="LinkedIn">
@@ -783,12 +775,6 @@ function Footer() {
               <Mail size={14} />
               <a className="underline underline-offset-4" href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
             </p>
-            {profile.links.phone && (
-              <p className="flex items-center gap-2">
-                <Phone size={14} />
-                <a className="underline underline-offset-4" href={`tel:${profile.links.phone}`}>{profile.links.phone}</a>
-              </p>
-            )}
             {profile.links.linkedin && (
               <p className="flex items-center gap-2">
                 <Linkedin size={14} />
