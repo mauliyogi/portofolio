@@ -1,0 +1,82 @@
+import React, { useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Search, SunMoon } from "lucide-react";
+import { toggleTheme, getInitialTheme } from "../ui/theme";
+
+export function Header() {
+  const { scrollYProgress } = useScroll();
+  const width = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const [query, setQuery] = React.useState("");
+  const nav = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const qp = new URLSearchParams(location.search).get("q") || "";
+    setQuery(qp);
+  }, [location.search]);
+
+  function onSearch(e: React.FormEvent) {
+    e.preventDefault();
+    nav(`/search?q=${encodeURIComponent(query.trim())}`);
+  }
+
+  const [isDark, setIsDark] = React.useState<boolean>(() => typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false);
+  useEffect(() => {
+    setIsDark(getInitialTheme() === 'dark');
+  }, []);
+  function onToggleTheme() {
+    const next = toggleTheme();
+    setIsDark(next === 'dark');
+  }
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") document.documentElement.classList.add("dark");
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/85 dark:bg-neutral-950/80 backdrop-blur border-b border-neutral-200 dark:border-neutral-800">
+      <motion.div style={{ width }} className="h-0.5 bg-[var(--accent)]" />
+      <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-6">
+          <Link to="/" className="font-semibold tracking-widest text-xs md:text-sm">Home</Link>
+          <nav className="hidden sm:flex items-center gap-4 text-sm text-neutral-700 dark:text-neutral-300">
+            <NavLink to="/projects">Projects</NavLink>
+            <NavLink to="/blog">Blog</NavLink>
+            <NavLink to="/about">About</NavLink>
+          </nav>
+        </div>
+        <div className="flex items-center gap-3">
+          <form onSubmit={onSearch} className="hidden md:flex items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/60 px-3 py-1.5">
+            <Search size={16} className="text-neutral-500" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search posts"
+              className="bg-transparent outline-none text-sm text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400"
+            />
+          </form>
+          <motion.button
+            onClick={onToggleTheme}
+            className="rounded-full border border-neutral-200 dark:border-neutral-800 px-2.5 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+            whileTap={{ scale: 0.9, rotate: isDark ? -180 : 180 }}
+            aria-label="Toggle theme"
+          >
+            <SunMoon size={16} />
+          </motion.button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
+  const location = useLocation();
+  const active = location.pathname === to;
+  return (
+    <Link to={to} className={`hover:underline underline-offset-4 ${active ? "font-medium text-[var(--accent)]" : ""}`}>
+      {children}
+    </Link>
+  );
+}
