@@ -33,10 +33,6 @@ function AboutHero({ profile }: { profile: typeof profileBase }) {
           />
           <div>
             <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">About Me</h1>
-            <p className="mt-2 text-lg text-neutral-700 dark:text-neutral-300">{profile.headline}</p>
-            <p className="mt-3 inline-flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
-              <MapPin size={16} /> {profile.location}
-            </p>
             <p className="mt-4 max-w-3xl text-neutral-700 dark:text-neutral-300 leading-relaxed">{profile.story || profile.summary}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={profile.links.cv || "#contact"} className="inline-flex items-center gap-2 rounded-2xl border border-neutral-900 bg-neutral-900 text-white px-4 py-2 hover:opacity-90">
