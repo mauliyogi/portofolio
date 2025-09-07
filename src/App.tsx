@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import * as FM from "framer-motion";
+import { motion, useMotionValue, useSpring, useScroll, useTransform, useReducedMotion, MotionConfig } from "framer-motion";
 import {
   Mail,
   Linkedin,
@@ -12,47 +12,7 @@ import {
   Download,
 } from "lucide-react";
 
-// ---- Framer Motion robust shim ----
-function createMotionShim() {
-  const factory = (tag: any) =>
-    React.forwardRef(({ children, ...props }: any, ref: any) => {
-      const Tag: any = tag;
-      return (
-        <Tag ref={ref} {...props}>
-          {children}
-        </Tag>
-      );
-    });
-
-  // Base proxy that returns intrinsic elements for any tag
-  const baseProxy: any = new Proxy(
-    {},
-    {
-      get: (_t, prop) => (typeof prop === "string" ? factory(prop) : undefined),
-    }
-  );
-
-  // If FM.motion exists, wrap it so missing tags fall back to our factory
-  const fmMotion: any = (FM as any)?.motion;
-  if (fmMotion) {
-    return new Proxy(fmMotion, {
-      get(target: any, prop: any, receiver) {
-        const existing = Reflect.get(target, prop, receiver);
-        if (typeof existing === "function") return existing;
-        return typeof prop === "string" ? factory(prop) : existing;
-      },
-    });
-  }
-
-  return baseProxy;
-}
-
-const motion: any = createMotionShim();
-const useMotionValue = (FM as any)?.useMotionValue || (() => ({ set: () => {}, get: () => 0 } as any));
-const useSpring = (FM as any)?.useSpring || ((v: any) => v);
-const useScroll = (FM as any)?.useScroll || ((..._args: any[]) => ({ scrollYProgress: { on: () => {}, get: () => 0 } } as any));
-const useTransform = (FM as any)?.useTransform || ((_: any, __: any, out: any) => (Array.isArray(out) ? out[0] : out));
-const useReducedMotion = (FM as any)?.useReducedMotion || (() => false);
+// Use Framer Motion directly to ensure animations run
 
 // ======== EDIT THIS DATA ONLY ========
 const profile = {
@@ -115,7 +75,7 @@ const profile = {
         "Reduced geotag/import prep from hours to minutes via automation.",
         "Improved geotag accuracy by auto‑trimming off‑mission test frames.",
         "Standardized CarryMap packaging with consistent symbology and labels.",
-        "Faster spray planning through auto‑.waypoints generation.",
+        "Faster spray planning through auto .waypoints generation.",
       ],
     },
     // Past roles
@@ -575,7 +535,9 @@ function Builds() {
         </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {profile.automationTools.map((tool, i) => (
-            <AutomationCard key={i} tool={tool} />
+            <React.Fragment key={i}>
+              <AutomationCard tool={tool} />
+            </React.Fragment>
           ))}
         </div>
       </motion.div>
