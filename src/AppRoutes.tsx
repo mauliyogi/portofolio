@@ -8,6 +8,8 @@ import AboutPage from "./pages/About";
 import SearchPage from "./pages/Search";
 import ProjectDetailPage from "./pages/ProjectDetail";
 import PostDetailPage from "./pages/PostDetail";
+import TermsPage from "./pages/Terms";
+import PrivacyPage from "./pages/Privacy";
 
 export default function AppRoutes() {
   return (
@@ -19,6 +21,8 @@ export default function AppRoutes() {
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:id" element={<PostDetailPage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="terms" element={<TermsPage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

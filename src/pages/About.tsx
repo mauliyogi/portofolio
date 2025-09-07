@@ -28,11 +28,11 @@ function AboutHero({ profile }: { profile: typeof profileBase }) {
           <motion.img
             src={profile.avatarUrl}
             alt={`${profile.name} avatar`}
-            className="w-40 h-40 md:w-56 md:h-56 rounded-3xl ring-1 ring-neutral-200 dark:ring-neutral-800 object-cover shadow-sm"
+            className="w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56 rounded-3xl ring-1 ring-neutral-200 dark:ring-neutral-800 object-cover shadow-sm"
             loading="eager"
           />
           <div>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-tight">About Me</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight leading-tight">About Me</h1>
             <p className="mt-4 max-w-3xl text-neutral-700 dark:text-neutral-300 leading-relaxed">{profile.story || profile.summary}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href={profile.links.cv || "#contact"} className="inline-flex items-center gap-2 rounded-2xl border border-neutral-900 bg-neutral-900 text-white px-4 py-2 hover:opacity-90">
@@ -62,8 +62,8 @@ function RoleCard() {
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Latest Role" subtitle="Here’s what I’m focused on right now. It covers the problems I work on each week, the tools I use, and the improvements I’m aiming for." />
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <TiltCard className="md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <TiltCard className="sm:col-span-2 md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
             <motion.div variants={slideUpFast}>
               <h3 className="font-medium text-lg">
                 {exp.role} · {exp.company}
@@ -130,7 +130,7 @@ function ExperienceCards() {
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Experience" subtitle="Highlights from past roles written in plain language. I note what I owned, how I worked with others, and the results that mattered." />
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6">
           {past.map((exp, idx) => (
             <TiltCard
               key={idx}
@@ -170,7 +170,7 @@ function EducationCards() {
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
         <SectionHeader title="Education" subtitle="The schools and programs that built my foundation. I include the subjects that shaped how I think." />
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6">
           {education.map((ed, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
               <motion.div variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
@@ -194,7 +194,7 @@ function CertificationCards() {
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
         <SectionHeader title="Certifications" subtitle="Certificates and licenses I keep currently." />
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6">
           {certifications.map((c, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
               <motion.div variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
@@ -210,12 +210,16 @@ function CertificationCards() {
 }
 
 function Contact({ profile }: { profile: typeof profileBase }) {
+  const hasEndpoint = Boolean((profile as any)?.links?.contactForm);
+  const action = hasEndpoint ? (profile as any).links.contactForm : `mailto:${profile.links.email}`;
+  const location = (experiences[0] && experiences[0].location) || undefined;
   return (
     <section id="contact" className="mx-auto max-w-6xl px-4 pt-8 pb-8">
       <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6">
         <div className="text-xl font-semibold">Contact</div>
         <div className="mt-4 grid gap-6 md:grid-cols-2">
           <div className="space-y-3 text-sm">
+            <p className="text-neutral-600 dark:text-neutral-400">Email works best — I usually get back within a day or two.</p>
             <p className="flex items-center gap-2">
               <Mail size={14} />
               <a className="text-[var(--accent)] hover:underline underline-offset-4" href={`mailto:${profile.links.email}`}>Email</a>
@@ -232,15 +236,29 @@ function Contact({ profile }: { profile: typeof profileBase }) {
                 <a className="text-[var(--accent)] hover:underline underline-offset-4" href={profile.links.github}>GitHub</a>
               </p>
             )}
+            {location && (
+              <p className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+                <MapPin size={14} /> {location}
+              </p>
+            )}
           </div>
           <TiltCard className="bg-white/70 dark:bg-neutral-900/60 backdrop-blur rounded-3xl">
-            <form className="space-y-3 p-3" action={`mailto:${profile.links.email}`} method="post" encType="text/plain">
-              <input placeholder="Your name" name="name" className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
-              <input placeholder="Your email" name="email" className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
-              <textarea placeholder="Message" name="message" className="w-full h-28 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
-              <button className="rounded-2xl px-5 py-2 border border-[var(--accent)] text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.06)] hover:bg-[rgba(var(--accent-rgb),0.12)] inline-flex items-center gap-2">
+            <form className="space-y-3 p-3" action={action} method={hasEndpoint ? "POST" : "post"} encType={hasEndpoint ? "application/x-www-form-urlencoded" : "text/plain"}>
+              {hasEndpoint && (
+                <>
+                  <input type="hidden" name="_subject" value="Portfolio contact" />
+                  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" />
+                </>
+              )}
+              <input placeholder="Your name" name="name" required className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
+              <input placeholder="Your email" name="email" type="email" required className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
+              <input placeholder="Subject (optional)" name="subject" className="w-full rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
+              <textarea placeholder="Message" name="message" required className="w-full h-28 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-transparent p-3 focus:outline-none focus:ring-2 focus:ring-neutral-300 dark:focus:ring-neutral-800" />
+              <button type="submit" className="rounded-2xl px-5 py-2 border border-[var(--accent)] text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.06)] hover:bg-[rgba(var(--accent-rgb),0.12)] inline-flex items-center gap-2">
                 <Sparkles size={16} /> Send
               </button>
+              {!hasEndpoint && (<p className="text-xs text-neutral-500">Note: This form uses a mailto link. Your email client will open to send the message.</p>
+              )}
             </form>
           </TiltCard>
         </div>

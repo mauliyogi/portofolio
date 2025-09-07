@@ -23,7 +23,7 @@ export default function SearchPage() {
 
         <div className="mt-8">
           <h3 className="text-sm uppercase tracking-wide text-neutral-500">Projects ({projectResults.length})</h3>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
             {projectResults.map((p) => (
               <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
                 <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 backdrop-blur overflow-hidden">
@@ -44,7 +44,7 @@ export default function SearchPage() {
 
         <div className="mt-10">
           <h3 className="text-sm uppercase tracking-wide text-neutral-500">Posts ({postResults.length})</h3>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
             {postResults.map((p) => (
               <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
                 <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">

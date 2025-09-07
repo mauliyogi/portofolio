@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Search, SunMoon } from "lucide-react";
+import { Search, SunMoon, Menu, X } from "lucide-react";
 import { toggleTheme, getInitialTheme } from "../ui/theme";
 
 export function Header() {
@@ -35,6 +35,12 @@ export function Header() {
     if (saved === "dark") document.documentElement.classList.add("dark");
   }, []);
 
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  useEffect(() => {
+    // Close menu on route change
+    setMobileOpen(false);
+  }, [location.pathname]);
+
   return (
     <header className="sticky top-0 z-50 bg-white/85 dark:bg-neutral-950/80 backdrop-blur border-b border-neutral-200 dark:border-neutral-800">
       <motion.div style={{ width }} className="h-0.5 bg-[var(--accent)]" />
@@ -65,8 +71,33 @@ export function Header() {
           >
             <SunMoon size={16} />
           </motion.button>
+          <button
+            className="sm:hidden rounded-full border border-neutral-200 dark:border-neutral-800 px-2.5 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-900"
+            aria-label="Toggle navigation"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            {mobileOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
         </div>
       </div>
+      {mobileOpen && (
+        <div className="sm:hidden border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-neutral-950/90 backdrop-blur">
+          <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col gap-2 text-sm">
+            <Link className="py-2" to="/projects">Projects</Link>
+            <Link className="py-2" to="/blog">Blog</Link>
+            <Link className="py-2" to="/about">About</Link>
+            <form onSubmit={onSearch} className="mt-2 flex items-center gap-2 rounded-full border border-neutral-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/60 px-3 py-1.5">
+              <Search size={16} className="text-neutral-500" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search posts"
+                className="bg-transparent outline-none text-sm text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 w-full"
+              />
+            </form>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

@@ -14,6 +14,9 @@ export const profile = {
     github: "https://github.com/mauliyogi",
     coffee: "https://www.buymeacoffee.com/mauliyogi",
     cv: "#",
+    // Optional: paste your form endpoint to enable POST submissions
+    // Example: "https://formspree.io/f/abc12345" or a Getform URL
+    contactForm: "",
   },
   skills: [
     "UAV Operations",
@@ -164,6 +167,17 @@ export const projects: Project[] = [
       "Servo-controlled pump integration compatible with Mission Planner commands for precise spot spraying.",
     details: "~20 min flight, 10 L capacity, reduced chemical use and drift.",
     stack: ["UAV", "Assembly", "Spray System"],
+  },
+  {
+    id: "spot-spray-planner",
+    title: "Spot Spray Planner",
+    tag: "Tool",
+    status: "Shipped",
+    description:
+      "Turn SHP/DBF targets into precise Mission Planner .waypoints with open/loiter/close sequences for accurate spot spraying.",
+    details:
+      "Reads field polygons/points, applies safe offsets and pattern spacing, sets altitude/speed defaults, and exports ready-to-fly .waypoints files in seconds.",
+    stack: ["Mission Planner", "Python", "GIS"],
   },
   {
     id: "bulk-qr",

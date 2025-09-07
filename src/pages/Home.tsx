@@ -22,9 +22,9 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref as any, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, -20]);
   return (
-    <section ref={ref} className="relative overflow-hidden pt-24 pb-14">
+    <section ref={ref} className="relative overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-14">
       <div className="mx-auto max-w-6xl px-4 text-center">
-        <motion.h1 style={{ y: y as any }} className="text-4xl md:text-5xl font-semibold tracking-tight">
+        <motion.h1 style={{ y: y as any }} className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
           Welcome
         </motion.h1>
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl mx-auto">
@@ -85,7 +85,7 @@ function Highlights() {
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           A few things I’ve built — hardware and software — with emphasis on reliable ops and automation.
         </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-stretch">
           {picks.map((p, i) => (
             <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
@@ -167,7 +167,7 @@ function BlogGrid() {
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           Notes on experience, problems I’ve solved, and experiments.
         </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-stretch">
           {grid.map((p, i) => (
             <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">

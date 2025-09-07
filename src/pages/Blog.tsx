@@ -26,7 +26,7 @@ export default function BlogPage() {
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           Notes about projects, operations, GIS analysis, and the tools I build.
         </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
           {list.map((p) => (
             <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">

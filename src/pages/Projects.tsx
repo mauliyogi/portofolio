@@ -19,7 +19,7 @@ export default function ProjectsPage() {
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           A description and the full list of my builds — hardware and software — focused on mapping throughput.
         </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
           {projects.map((p) => (
             <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 backdrop-blur overflow-hidden">
