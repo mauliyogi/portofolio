@@ -150,7 +150,7 @@ function ProjectCover({ id, title }: { id: string; title: string }) {
   );
 }
 
-import { Link } from "react-router-dom";
+ 
 
 function BlogGrid() {
   const grid = posts.slice(0, 6);

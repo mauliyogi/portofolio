@@ -61,7 +61,7 @@ function RoleCard() {
         viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
-        <SectionHeader title="Latest Role" subtitle="Current focus, tooling, and impact." />
+        <SectionHeader title="Latest Role" subtitle="Here’s what I’m focused on right now. It covers the problems I work on each week, the tools I use, and the improvements I’m aiming for." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           <TiltCard className="md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
             <motion.div variants={slideUpFast}>
@@ -129,7 +129,7 @@ function ExperienceCards() {
         viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
-        <SectionHeader title="Experience" subtitle="Previous roles and responsibilities." />
+        <SectionHeader title="Experience" subtitle="Highlights from past roles written in plain language. I note what I owned, how I worked with others, and the results that mattered." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {past.map((exp, idx) => (
             <TiltCard
@@ -169,7 +169,7 @@ function EducationCards() {
   return (
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
-        <SectionHeader title="Education" subtitle="Schools attended and degrees earned." />
+        <SectionHeader title="Education" subtitle="The schools and programs that built my foundation. I include the subjects that shaped how I think." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {education.map((ed, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
@@ -193,7 +193,7 @@ function CertificationCards() {
   return (
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
-        <SectionHeader title="Certifications" subtitle="Licenses and verified credentials." />
+        <SectionHeader title="Certifications" subtitle="Certificates and licenses I keep currently." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {certifications.map((c, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">

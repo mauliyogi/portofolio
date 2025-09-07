@@ -5,14 +5,14 @@ export const profile = {
     "I run end-to-end aerial mapping — from mission planning to processing and QA — and build tools and scripts that remove repetitive steps, speed delivery, and improve traceability.",
   story:
     "I am a UAV and GIS specialist based in Central Kalimantan, Indonesia. I manage the full aerial mapping workflow—from mission planning and drone operations to data processing, QA, and delivery. I assemble and maintain both fixed-wing and quadcopter UAV platforms for plantation monitoring and spot spraying, and I develop custom automation tools in Python and TypeScript to remove repetitive steps in Metashape, ArcMap, and mission planning. Many of these tools were built with the help of AI technologies, which I use to accelerate coding, improve reliability, and design smarter workflows. By combining UAV operations, GIS expertise, and AI-assisted development, I cut hours of manual effort down to minutes, improve data accuracy, and deliver consistent, decision-ready outputs that support large-scale plantation management.",
-  avatarUrl:
-    "https://api.dicebear.com/9.x/initials/svg?seed=Mauli%20Yogi&scale=80&fontWeight=700&backgroundType=gradientLinear",
+  // Place your photo at public/avatar.jpg (or update this path)
+  avatarUrl: "/avatar.jpg",
   links: {
     email: "mauliyogi@gmail.com",
     phone: "+62 821-5483-4015",
     linkedin: "https://www.linkedin.com/in/mauliyogi",
     github: "https://github.com/mauliyogi",
-    coffee: "https://www.buymeacoffee.com/mauli",
+    coffee: "https://www.buymeacoffee.com/mauliyogi",
     cv: "#",
   },
   skills: [
