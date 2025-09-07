@@ -61,7 +61,7 @@ function RoleCard() {
         viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
-        <SectionHeader title="Latest Role" />
+        <SectionHeader title="Latest Role" subtitle="Current focus, tooling, and impact." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           <TiltCard className="md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
             <motion.div variants={slideUpFast}>
@@ -129,7 +129,7 @@ function ExperienceCards() {
         viewport={{ once: true, amount: 0.2 }}
         className="mx-auto max-w-6xl px-4"
       >
-        <SectionHeader title="Experience" />
+        <SectionHeader title="Experience" subtitle="Previous roles and responsibilities." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {past.map((exp, idx) => (
             <TiltCard
@@ -169,7 +169,7 @@ function EducationCards() {
   return (
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
-        <SectionHeader title="Education" />
+        <SectionHeader title="Education" subtitle="Schools attended and degrees earned." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {education.map((ed, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
@@ -193,7 +193,7 @@ function CertificationCards() {
   return (
     <section className="py-12">
       <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
-        <SectionHeader title="Certifications" />
+        <SectionHeader title="Certifications" subtitle="Licenses and verified credentials." />
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {certifications.map((c, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
@@ -249,11 +249,14 @@ function Contact({ profile }: { profile: typeof profileBase }) {
   );
 }
 
-function SectionHeader({ title }: { title: string }) {
+function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="relative">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       <span className="block h-px w-24 bg-[var(--accent)] mt-1" />
+      {subtitle && (
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl">{subtitle}</p>
+      )}
     </motion.div>
   );
 }
