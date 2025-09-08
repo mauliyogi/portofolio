@@ -39,7 +39,7 @@ export default function BlogPage() {
                   <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
                   <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.excerpt}</p>
                   <div className="mt-auto pt-3 flex flex-wrap gap-2">
-                    {p.tags.map((t) => (
+                    {(p.tags || []).map((t) => (
                       <button
                         key={t}
                         type="button"

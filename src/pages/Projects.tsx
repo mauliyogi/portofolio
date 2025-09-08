@@ -26,7 +26,12 @@ export default function ProjectsPage() {
                 <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
                   <ProjectCover id={p.id} title={p.title} cover={p.cover} />
                   <div className="p-6 flex-1 flex flex-col">
-                    <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
+                      {p.status && (
+                        <span className="text-[10px] px-2 py-1 rounded-full border border-[var(--accent)] text-[var(--accent)]">{p.status}</span>
+                      )}
+                    </div>
                     <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
                     <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.summary}</p>
                     {p.details && <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>}
