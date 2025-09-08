@@ -1,19 +1,26 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useLocation, Link } from "react-router-dom";
-import { projects, posts } from "../data";
+import { allProjects, allPosts } from "../lib/content";
 import { slideUp, slideUpFast, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 
 export default function SearchPage() {
   const location = useLocation();
   const q = new URLSearchParams(location.search).get("q")?.toLowerCase() || "";
-  const postResults = posts
-    .slice()
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .filter((p) => !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.tags.some((t) => t.toLowerCase().includes(q)));
-  const projectResults = projects.filter(
-    (p) => !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.stack.some((t) => t.toLowerCase().includes(q))
+  const postResults = allPosts.filter(
+    (p) =>
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      (p.excerpt || "").toLowerCase().includes(q) ||
+      p.tags.some((t) => t.toLowerCase().includes(q))
+  );
+  const projectResults = allProjects.filter(
+    (p) =>
+      !q ||
+      p.title.toLowerCase().includes(q) ||
+      (p.summary || "").toLowerCase().includes(q) ||
+      (p.stack || []).some((t) => t.toLowerCase().includes(q))
   );
 
   return (
@@ -33,11 +40,11 @@ export default function SearchPage() {
               <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
                 <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 overflow-hidden">
                   <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
-                    <ProjectCover id={p.id} title={p.title} />
+                    <ProjectCover id={p.id} title={p.title} cover={p.cover} />
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
                       <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
-                      <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.description}</p>
+                    <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.summary}</p>
                     </div>
                   </motion.div>
                 </TiltCard>
@@ -74,7 +81,14 @@ export default function SearchPage() {
   );
 }
 
-function ProjectCover({ id, title }: { id: string; title: string }) {
+function ProjectCover({ id, title, cover }: { id: string; title: string; cover?: string }) {
+  if (cover) {
+    return (
+      <div className="w-full aspect-[1200/630] bg-neutral-100 dark:bg-neutral-900">
+        <img src={cover} alt={title} className="w-full h-full object-cover" loading="lazy" />
+      </div>
+    );
+  }
   const svg = encodeURIComponent(`
     <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'>
       <defs>

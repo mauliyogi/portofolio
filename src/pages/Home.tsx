@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { profile, projects, posts } from "../data";
+import { profile } from "../data";
+import { allProjects, allPosts } from "../lib/content";
 import { Magnetic } from "../ui/effects";
 import TiltCard from "../ui/tilt";
 import { slideUp, fadeIn, staggerContainer, staggerItem, inViewViewport } from "../ui/anim";
@@ -71,7 +72,7 @@ function MasonrySkills() {
 
 function Highlights() {
   const nav = useNavigate();
-  const picks = projects.filter((p) => ["fixed-wing", "spraying-drone", "bulk-qr"].includes(p.id));
+  const picks = allProjects.filter((p) => ["fixed-wing", "spraying-drone", "bulk-qr"].includes(p.id));
   return (
     <section className="py-16">
       <motion.div
@@ -102,7 +103,7 @@ function Highlights() {
                   whileInView="show"
                   viewport={inViewViewport}
                 >
-                  <ProjectCover id={p.id} title={p.title} />
+                  <ProjectCover id={p.id} title={p.title} cover={p.cover} />
                   <div className="flex items-baseline justify-between gap-3">
                     <div className="text-xs uppercase tracking-wide text-neutral-500">{p.tag}</div>
                     {p.status && (
@@ -112,7 +113,7 @@ function Highlights() {
                     )}
                   </div>
                   <div className="mt-2 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
-                  <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.description}</p>
+                  <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.summary}</p>
                   {p.details && (
                     <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>
                   )}
@@ -147,7 +148,14 @@ function Highlights() {
   );
 }
 
-function ProjectCover({ id, title }: { id: string; title: string }) {
+function ProjectCover({ id, title, cover }: { id: string; title: string; cover?: string }) {
+  if (cover) {
+    return (
+      <div className="-mx-6 -mt-6 mb-4 w-[calc(100%+3rem)] aspect-[1200/630] bg-neutral-100 dark:bg-neutral-900">
+        <img src={cover} alt={title} className="w-full h-full object-cover" loading="lazy" />
+      </div>
+    );
+  }
   const svg = encodeURIComponent(`
     <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'>
       <defs>
@@ -172,7 +180,7 @@ function ProjectCover({ id, title }: { id: string; title: string }) {
 }
 
 function BlogGrid() {
-  const grid = posts.slice(0, 6);
+  const grid = allPosts.slice(0, 6);
   return (
     <section className="py-16">
       <motion.div
@@ -236,4 +244,3 @@ function SectionHeader({ title }: { title: string }) {
     </motion.div>
   );
 }
-

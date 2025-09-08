@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { posts } from "../data";
+import { allPosts } from "../lib/content";
 import { slideUp, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 import { useLocation, Link, useNavigate } from "react-router-dom";
@@ -9,14 +9,12 @@ export default function BlogPage() {
   const location = useLocation();
   const nav = useNavigate();
   const q = new URLSearchParams(location.search).get("q")?.toLowerCase() || "";
-  const list = posts
-    .slice()
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+  const list = allPosts
     .filter(
       (p) =>
         !q ||
         p.title.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q) ||
+        (p.excerpt || "").toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q))
     );
 
@@ -77,4 +75,3 @@ function SectionHeader({ title }: { title: string }) {
     </motion.div>
   );
 }
-

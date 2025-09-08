@@ -1,12 +1,13 @@
 import React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
-import { posts } from "../data";
+import { getPostById } from "../lib/content";
+import Markdown from "../components/Markdown";
 import { motion } from "framer-motion";
 import { slideUp } from "../ui/anim";
 
 export default function PostDetailPage() {
   const { id } = useParams();
-  const post = posts.find((p) => p.id === id);
+  const post = id ? getPostById(id) : undefined;
   if (!post) return <Navigate to="/blog" replace />;
   return (
     <main className="py-16">
@@ -14,12 +15,10 @@ export default function PostDetailPage() {
         <Link to="/blog" className="text-sm underline underline-offset-4 text-[var(--accent)]">← Back to blog</Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">{post.title}</h1>
         <div className="text-xs text-neutral-500">{new Date(post.date).toLocaleDateString()}</div>
-        <article className="prose prose-neutral dark:prose-invert max-w-none mt-6">
-          <p>{post.excerpt}</p>
-          <p>Coming soon: full article content.</p>
-        </article>
+        <div className="mt-6">
+          <Markdown content={post.content} />
+        </div>
       </motion.div>
     </main>
   );
 }
-

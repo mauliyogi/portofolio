@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { projects } from "../data";
+import { allProjects } from "../lib/content";
 import { slideUp, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 import { Link, useNavigate } from "react-router-dom";
@@ -20,20 +20,18 @@ export default function ProjectsPage() {
           animate="show"
           className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch"
         >
-          {projects.map((p) => (
+          {allProjects.map((p) => (
             <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 overflow-hidden">
                 <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
-                  <ProjectCover id={p.id} title={p.title} />
+                  <ProjectCover id={p.id} title={p.title} cover={p.cover} />
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
                     <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
-                    <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.description}</p>
-                    {p.details && (
-                      <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>
-                    )}
+                    <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.summary}</p>
+                    {p.details && <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>}
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {p.stack.map((t, idx) => (
+                      {(p.stack || []).map((t, idx) => (
                         <button
                           key={idx}
                           type="button"
@@ -59,7 +57,14 @@ export default function ProjectsPage() {
   );
 }
 
-function ProjectCover({ id, title }: { id: string; title: string }) {
+function ProjectCover({ id, title, cover }: { id: string; title: string; cover?: string }) {
+  if (cover) {
+    return (
+      <div className="w-full aspect-[1200/630] bg-neutral-100 dark:bg-neutral-900">
+        <img src={cover} alt={title} className="w-full h-full object-cover" loading="lazy" />
+      </div>
+    );
+  }
   const svg = encodeURIComponent(`
     <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'>
       <defs>
@@ -91,4 +96,3 @@ function SectionHeader({ title }: { title: string }) {
     </motion.div>
   );
 }
-
