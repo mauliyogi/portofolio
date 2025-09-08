@@ -1,11 +1,11 @@
 ---
 id: bulk-qr
-title: Bulk QR Code Web App
+title: Snap QR Maker
 tag: Web
 status: Shipped
-stack: [TypeScript, Web]
-summary: Generates bulk QR codes linked to server data with CSV import/export to speed map verification.
-details: Imports CSV, generates QR images, and exports updated CSV mapping for quick field verification.
+stack: [TypeScript, Web, QR Code]
+summary: Instant, styled QR codes with live preview, customization, and bulk generation.
+details: Paste multiple URLs to batch-generate downloadable PNGs; runs fully client-side for speed and privacy.
 cover: /covers/bulk-qr.png
 ---
 

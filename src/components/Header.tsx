@@ -62,7 +62,7 @@ export function Header() {
               <span className="overflow-hidden max-w-0 group-hover:max-w-[4ch] transition-[max-width] duration-500 ease-out delay-75">
                 <span className="inline-block translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 ease-out delay-75">ogi</span>
               </span>
-              <span className="ml-0.5">.space</span>
+              <span>.space</span>
             </span>
           </Link>
           <nav className="hidden sm:flex items-center gap-4 text-sm text-neutral-700 dark:text-neutral-300">
