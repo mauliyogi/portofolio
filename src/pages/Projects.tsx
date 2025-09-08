@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { projects } from "../data";
-import { slideUp, slideUpFast, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
+import { slideUp, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -9,12 +9,7 @@ export default function ProjectsPage() {
   const nav = useNavigate();
   return (
     <main className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="show"
-        animate="show"
-        className="mx-auto max-w-6xl px-4"
-      >
+      <motion.div variants={slideUp} initial="show" animate="show" className="mx-auto max-w-6xl px-4">
         <SectionHeader title="Projects" />
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           A description and the full list of my builds — hardware and software — focused on mapping throughput.
@@ -96,3 +91,4 @@ function SectionHeader({ title }: { title: string }) {
     </motion.div>
   );
 }
+

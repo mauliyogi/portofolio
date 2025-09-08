@@ -2,7 +2,7 @@ import React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { posts } from "../data";
 import { motion } from "framer-motion";
-import { slideUp, fadeIn } from "../ui/anim";
+import { slideUp } from "../ui/anim";
 
 export default function PostDetailPage() {
   const { id } = useParams();
@@ -22,3 +22,4 @@ export default function PostDetailPage() {
     </main>
   );
 }
+

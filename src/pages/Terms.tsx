@@ -12,10 +12,11 @@ export default function TermsPage() {
         </p>
         <ul className="mt-6 space-y-2 text-sm text-neutral-700 dark:text-neutral-300 max-w-3xl list-disc pl-5">
           <li>Use the contact form for any questions or takedown requests.</li>
-          <li>External links are provided for convenience and aren’t endorsements.</li>
+          <li>External links are provided for convenience and aren't endorsements.</li>
           <li>Tools and scripts are for learning; use at your own risk.</li>
         </ul>
       </motion.div>
     </main>
   );
 }
+

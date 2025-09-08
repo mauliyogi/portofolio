@@ -2,7 +2,7 @@ import React from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { projects } from "../data";
 import { motion } from "framer-motion";
-import { slideUp, slideUpFast, fadeIn } from "../ui/anim";
+import { slideUp } from "../ui/anim";
 
 export default function ProjectDetailPage() {
   const { id } = useParams();
@@ -13,7 +13,7 @@ export default function ProjectDetailPage() {
       <motion.div variants={slideUp} initial="show" animate="show" className="mx-auto max-w-3xl px-4">
         <Link to="/projects" className="text-sm underline underline-offset-4 text-[var(--accent)]">← Back to projects</Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">{project.title}</h1>
-        <p className="mt-1 text-sm text-neutral-500">{project.tag} {project.status ? `• ${project.status}` : ''}</p>
+        <p className="mt-1 text-sm text-neutral-500">{project.tag}{project.status ? ` · ${project.status}` : ''}</p>
         <div className="mt-6 rounded-2xl overflow-hidden border border-neutral-200 dark:border-neutral-800">
           <div className="w-full aspect-[1200/630] bg-neutral-100 dark:bg-neutral-900" />
         </div>
@@ -28,3 +28,4 @@ export default function ProjectDetailPage() {
     </main>
   );
 }
+

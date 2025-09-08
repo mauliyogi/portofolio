@@ -1,8 +1,8 @@
-// This page reuses the original portfolio content from App.tsx
+// This page reuses the structured portfolio content
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Mail, Linkedin, MapPin, Phone, Github, Sparkles, Download, Check } from "lucide-react";
+import { Mail, Linkedin, MapPin, Github, Sparkles, Download, Check } from "lucide-react";
 import { profile as profileBase, experiences, education, certifications } from "../data";
 import { slideUp, slideUpFast, fadeIn } from "../ui/anim";
 import TiltCard from "../ui/tilt";
@@ -55,22 +55,16 @@ function RoleCard() {
   if (!exp) return null;
   return (
     <section className="py-12">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-6xl px-4"
-      >
-        <SectionHeader title="Latest Role" subtitle="Here’s what I’m focused on right now. It covers the problems I work on each week, the tools I use, and the improvements I’m aiming for." />
+      <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
+        <SectionHeader title="Latest Role" subtitle="Here's what I'm focused on right now. It covers the problems I work on each week, the tools I use, and the improvements I'm aiming for." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <TiltCard className="sm:col-span-2 md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
             <motion.div variants={slideUpFast}>
               <h3 className="font-medium text-lg">
-                {exp.role} · {exp.company}
+                {exp.role} — {exp.company}
               </h3>
               <p className="text-sm text-neutral-600 dark:text-neutral-400">
-                {exp.location} • {exp.start} — {exp.end}
+                {exp.location} — {exp.start} — {exp.end}
               </p>
               {exp.description && (
                 <p className="mt-3 text-sm text-neutral-800 dark:text-neutral-200 leading-relaxed">{exp.description}</p>
@@ -127,39 +121,30 @@ function ExperienceCards() {
   if (!past.length) return null;
   return (
     <section className="py-12">
-      <motion.div
-        variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-6xl px-4"
-      >
+      <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
         <SectionHeader title="Experience" subtitle="Highlights from past roles written in plain language. I note what I owned, how I worked with others, and the results that mattered." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6">
           {past.map((exp, idx) => (
-            <TiltCard
-              key={idx}
-              className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur"
-            >
+            <TiltCard key={idx} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
               <motion.div variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div>
-                  <div className="font-medium">
-                    {exp.role} <span className="text-neutral-500">· {exp.company}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div>
+                    <div className="font-medium">
+                      {exp.role} <span className="text-neutral-500">— {exp.company}</span>
+                    </div>
+                    <div className="text-sm text-neutral-600 dark:text-neutral-400">{exp.location}</div>
                   </div>
-                  <div className="text-sm text-neutral-600 dark:text-neutral-400">{exp.location}</div>
+                  <div className="text-sm text-neutral-600 dark:text-neutral-400">
+                    {exp.start} — {exp.end}
+                  </div>
                 </div>
-                <div className="text-sm text-neutral-600 dark:text-neutral-400">
-                  {exp.start} — {exp.end}
-                </div>
-              </div>
-              <ul className="mt-4 space-y-2">
-                {(exp.bullets || []).map((b, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-neutral-800 dark:text-neutral-200">
-                    <Check size={16} className="mt-0.5" /> {b}
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-4 space-y-2">
+                  {(exp.bullets || []).map((b, i) => (
+                    <li key={i} className="flex gap-2 text-sm text-neutral-800 dark:text-neutral-200">
+                      <Check size={16} className="mt-0.5" /> {b}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             </TiltCard>
           ))}
@@ -179,11 +164,11 @@ function EducationCards() {
           {education.map((ed, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
               <motion.div variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
-              <div className="font-medium">{ed.school}</div>
-              <div className="text-sm text-neutral-600 dark:text-neutral-400">{ed.degree}</div>
-              <div className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                {ed.start} — {ed.end}
-              </div>
+                <div className="font-medium">{ed.school}</div>
+                <div className="text-sm text-neutral-600 dark:text-neutral-400">{ed.degree}</div>
+                <div className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                  {ed.start} — {ed.end}
+                </div>
               </motion.div>
             </TiltCard>
           ))}
@@ -203,8 +188,8 @@ function CertificationCards() {
           {certifications.map((c, i) => (
             <TiltCard key={i} className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
               <motion.div variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}>
-              <div className="font-medium">{c.name}</div>
-              <div className="text-sm text-neutral-600 dark:text-neutral-400">Issued {c.issued}</div>
+                <div className="font-medium">{c.name}</div>
+                <div className="text-sm text-neutral-600 dark:text-neutral-400">Issued {c.issued}</div>
               </motion.div>
             </TiltCard>
           ))}
@@ -262,7 +247,8 @@ function Contact({ profile }: { profile: typeof profileBase }) {
               <button type="submit" className="rounded-2xl px-5 py-2 border border-[var(--accent)] text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.06)] hover:bg-[rgba(var(--accent-rgb),0.12)] inline-flex items-center gap-2">
                 <Sparkles size={16} /> Send
               </button>
-              {!hasEndpoint && (<p className="text-xs text-neutral-500">Note: This form uses a mailto link. Your email client will open to send the message.</p>
+              {!hasEndpoint && (
+                <p className="text-xs text-neutral-500">Note: This form uses a mailto link. Your email client will open to send the message.</p>
               )}
             </form>
           </TiltCard>
@@ -283,3 +269,4 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }
     </motion.div>
   );
 }
+

@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { posts } from "../data";
-import { slideUp, slideUpFast, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
+import { slideUp, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 
@@ -12,16 +12,17 @@ export default function BlogPage() {
   const list = posts
     .slice()
     .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .filter((p) => !q || p.title.toLowerCase().includes(q) || p.excerpt.toLowerCase().includes(q) || p.tags.some((t) => t.toLowerCase().includes(q)));
+    .filter(
+      (p) =>
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.excerpt.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+    );
 
   return (
     <main className="py-16">
-      <motion.div
-        variants={slideUp}
-        initial="show"
-        animate="show"
-        className="mx-auto max-w-6xl px-4"
-      >
+      <motion.div variants={slideUp} initial="show" animate="show" className="mx-auto max-w-6xl px-4">
         <SectionHeader title="Blog" />
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           Notes about projects, operations, GIS analysis, and the tools I build.
@@ -35,17 +36,10 @@ export default function BlogPage() {
           {list.map((p) => (
             <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
-                <motion.article
-                  className="h-full flex flex-col"
-                  variants={staggerItem}
-                  initial="hidden"
-                  animate="show"
-                >
+                <motion.article className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
                   <div className="text-xs text-neutral-500">{new Date(p.date).toLocaleDateString()}</div>
                   <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
-                  <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    {p.excerpt}
-                  </p>
+                  <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.excerpt}</p>
                   <div className="mt-auto pt-3 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
                       <button
@@ -68,7 +62,7 @@ export default function BlogPage() {
           ))}
         </motion.div>
         {q && list.length === 0 && (
-          <p className="mt-6 text-sm text-neutral-500">No posts match “{q}”.</p>
+          <p className="mt-6 text-sm text-neutral-500">No posts match "{q}".</p>
         )}
       </motion.div>
     </main>
@@ -83,3 +77,4 @@ function SectionHeader({ title }: { title: string }) {
     </motion.div>
   );
 }
+

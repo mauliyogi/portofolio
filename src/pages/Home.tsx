@@ -1,10 +1,9 @@
-﻿import React, { useRef } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { profile, projects, posts } from "../data";
 import { Magnetic } from "../ui/effects";
 import TiltCard from "../ui/tilt";
-import { slideUp, slideUpFast, fadeIn, popHover, staggerContainer, staggerItem, inViewViewport } from "../ui/anim";
-import { ExternalLink } from "lucide-react";
+import { slideUp, fadeIn, staggerContainer, staggerItem, inViewViewport } from "../ui/anim";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function HomePage() {
@@ -84,7 +83,7 @@ function Highlights() {
       >
         <SectionHeader title="Project Highlights" />
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
-          A few things Iâ€™ve built â€” hardware and software â€” with emphasis on reliable ops and automation.
+          A few things I've built — hardware and software — with emphasis on reliable ops and automation.
         </p>
         <motion.div
           variants={staggerContainer(0.05)}
@@ -93,48 +92,48 @@ function Highlights() {
           viewport={inViewViewport}
           className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-stretch"
         >
-          {picks.map((p, i) => (
+          {picks.map((p) => (
             <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
-              <motion.div
-                className="h-full flex flex-col"
-                variants={staggerItem}
-                initial="hidden"
-                whileInView="show"
-                viewport={inViewViewport}
-              >
-                <ProjectCover id={p.id} title={p.title} />
-                <div className="flex items-baseline justify-between gap-3">
-                  <div className="text-xs uppercase tracking-wide text-neutral-500">{p.tag}</div>
-                  {p.status && (
-                   <span className="text-[10px] px-2 py-1 rounded-full border border-[var(--accent)] text-[var(--accent)]">
-                       {p.status}
-                     </span>
+                <motion.div
+                  className="h-full flex flex-col"
+                  variants={staggerItem}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={inViewViewport}
+                >
+                  <ProjectCover id={p.id} title={p.title} />
+                  <div className="flex items-baseline justify-between gap-3">
+                    <div className="text-xs uppercase tracking-wide text-neutral-500">{p.tag}</div>
+                    {p.status && (
+                      <span className="text-[10px] px-2 py-1 rounded-full border border-[var(--accent)] text-[var(--accent)]">
+                        {p.status}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-2 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
+                  <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.description}</p>
+                  {p.details && (
+                    <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>
                   )}
-                </div>
-                <div className="mt-2 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
-                <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">{p.description}</p>
-                {p.details && (
-                  <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">{p.details}</p>
-                )}
-                <div className="mt-3 flex flex-wrap gap-2 mt-auto">
-                  {p.stack.map((t, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        nav(`/search?q=${encodeURIComponent(t)}`);
-                      }}
-                      className="px-2 py-1 rounded-full text-[10px] border border-[var(--accent)] text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)]"
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </motion.div>
-            </TiltCard>
+                  <div className="mt-3 flex flex-wrap gap-2 mt-auto">
+                    {p.stack.map((t, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          nav(`/search?q=${encodeURIComponent(t)}`);
+                        }}
+                        className="px-2 py-1 rounded-full text-[10px] border border-[var(--accent)] text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)]"
+                      >
+                        {t}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              </TiltCard>
             </Link>
           ))}
         </motion.div>
@@ -172,8 +171,6 @@ function ProjectCover({ id, title }: { id: string; title: string }) {
   );
 }
 
- 
-
 function BlogGrid() {
   const grid = posts.slice(0, 6);
   return (
@@ -187,7 +184,7 @@ function BlogGrid() {
       >
         <SectionHeader title="Latest Posts" />
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
-          Notes on experience, problems Iâ€™ve solved, and experiments.
+          Notes on experience, problems I've solved, and experiments.
         </p>
         <motion.div
           variants={staggerContainer(0.05)}
@@ -196,7 +193,7 @@ function BlogGrid() {
           viewport={inViewViewport}
           className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 items-stretch"
         >
-          {grid.map((p, i) => (
+          {grid.map((p) => (
             <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
               <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
                 <motion.div
