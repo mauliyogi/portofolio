@@ -13,7 +13,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/mauliyogi",
     github: "https://github.com/mauliyogi",
     coffee: "https://www.buymeacoffee.com/mauliyogi",
-    cv: "#",
+    cv: "/resume.pdf",
     // Optional: paste your form endpoint to enable POST submissions
     // Example: "https://formspree.io/f/abc12345" or a Getform URL
     contactForm: "",

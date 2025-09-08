@@ -27,7 +27,7 @@ const profile = {
     email: "mauliyogi@gmail.com",
     linkedin: "https://www.linkedin.com/in/mauliyogi",
     github: "https://github.com/mauliyogi",
-    cv: "#", // replace with a real file
+    cv: "/resume.pdf", // served from /public
   },
   skills: [
     "UAV Ops",
@@ -400,10 +400,12 @@ function Hero() {
 
 function PrimaryButton({ href, children }: { href: string; children: React.ReactNode }) {
   const link = href === "#" ? "#contact" : href;
+  const isDownload = /\.pdf(\?|$)/i.test(link);
   return (
     <motion.a
       href={link}
       onClick={(e) => smoothScroll(e as any, link)}
+      download={isDownload || undefined}
       className="inline-flex items-center gap-2 rounded-2xl border border-neutral-900 bg-neutral-900 text-white px-4 py-2 hover:opacity-90"
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}

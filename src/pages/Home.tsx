@@ -25,10 +25,10 @@ function Hero() {
     <section ref={ref} className="relative overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-14">
       <div className="mx-auto max-w-6xl px-4 text-center">
         <motion.h1 style={{ y: y as any }} className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
-          Welcome
+          welcome to my space
         </motion.h1>
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl mx-auto">
-          This is my space for UAV & GIS work: projects, tools/scripts that cut time, and notes from the field.
+          this is my space for UAV & GIS work: projects, tools/scripts that cut time, and notes from the field.
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Magnetic>
