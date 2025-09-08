@@ -125,7 +125,7 @@ export type Education = {
 
 export const education: Education[] = [
   { school: "Universitas Terbuka", degree: "Bachelor of Arts - English Language and Literature", start: "2016", end: "2020" },
-  { school: "SMKN 1 Pangkalan Bun", degree: "High School Diploma - ICT", start: "2012", end: "2015" },
+  { school: "SMKN 1 Pangkalan Bun", degree: "High School Diploma - Information Technology", start: "2012", end: "2015" },
 ];
 
 export type Certification = { name: string; issued: string };

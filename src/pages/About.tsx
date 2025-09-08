@@ -1,6 +1,7 @@
 // This page reuses the original portfolio content from App.tsx
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Mail, Linkedin, MapPin, Phone, Github, Sparkles, Download, Check } from "lucide-react";
 import { profile as profileBase, experiences, education, certifications } from "../data";
 import { slideUp, slideUpFast, fadeIn } from "../ui/anim";
@@ -90,9 +91,13 @@ function RoleCard() {
                   <div className="text-sm font-medium">Toolchain</div>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {exp.stack.map((s, i) => (
-                      <span key={i} className="px-2 py-1 rounded-full text-xs border border-[var(--accent)] text-[var(--accent)]">
+                      <Link
+                        key={i}
+                        to={`/search?q=${encodeURIComponent(s)}`}
+                        className="px-2 py-1 rounded-full text-xs border border-[var(--accent)] text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)]"
+                      >
                         {s}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 </>

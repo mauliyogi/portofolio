@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@vercel/analytics": "1.5.0",
+    "dompurify": "3.2.6",
     "framer-motion": "^10.16.4",
     "lucide-react": "^0.451.0",
+    "marked": "16.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.30.1",
