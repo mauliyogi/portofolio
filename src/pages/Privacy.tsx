@@ -5,7 +5,7 @@ import { fadeIn } from "../ui/anim";
 export default function PrivacyPage() {
   return (
     <main className="py-16">
-      <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="mx-auto max-w-6xl px-4">
+      <motion.div variants={fadeIn} initial="show" animate="show" className="mx-auto max-w-6xl px-4">
         <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">Privacy Policy</h1>
         <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300 max-w-3xl">
           I respect your privacy. The site doesn’t collect personal data beyond basic hosting analytics. If you submit the contact form, your name, email, and message are used only to respond to you and are not shared with third parties.
@@ -19,4 +19,3 @@ export default function PrivacyPage() {
     </main>
   );
 }
-

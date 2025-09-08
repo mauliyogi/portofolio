@@ -1,29 +1,34 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { projects } from "../data";
-import { slideUp, slideUpFast, fadeIn } from "../ui/anim";
+import { slideUp, slideUpFast, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function ProjectsPage() {
+  const nav = useNavigate();
   return (
     <main className="py-16">
       <motion.div
         variants={slideUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
+        initial="show"
+        animate="show"
         className="mx-auto max-w-6xl px-4"
       >
         <SectionHeader title="Projects" />
         <p className="mt-3 text-neutral-700 dark:text-neutral-300 max-w-3xl">
           A description and the full list of my builds — hardware and software — focused on mapping throughput.
         </p>
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
+        <motion.div
+          variants={staggerContainer(0.05)}
+          initial="hidden"
+          animate="show"
+          className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch"
+        >
           {projects.map((p) => (
             <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
-              <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 backdrop-blur overflow-hidden">
-                <motion.div className="h-full flex flex-col" variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+              <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 overflow-hidden">
+                <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
                   <ProjectCover id={p.id} title={p.title} />
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
@@ -34,9 +39,18 @@ export default function ProjectsPage() {
                     )}
                     <div className="mt-3 flex flex-wrap gap-2">
                       {p.stack.map((t, idx) => (
-                        <Link key={idx} to={`/search?q=${encodeURIComponent(t)}`} className="px-2 py-1 rounded-full text-[10px] border border-[var(--accent)] text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)]">
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            nav(`/search?q=${encodeURIComponent(t)}`);
+                          }}
+                          className="px-2 py-1 rounded-full text-[10px] border border-[var(--accent)] text-[var(--accent)] hover:bg-[rgba(var(--accent-rgb),0.08)]"
+                        >
                           {t}
-                        </Link>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -44,7 +58,7 @@ export default function ProjectsPage() {
               </TiltCard>
             </Link>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
     </main>
   );
@@ -76,7 +90,7 @@ function ProjectCover({ id, title }: { id: string; title: string }) {
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="relative">
+    <motion.div variants={fadeIn} initial="hidden" animate="show" className="relative">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       <span className="block h-px w-24 bg-[var(--accent)] mt-1" />
     </motion.div>

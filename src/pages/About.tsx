@@ -64,7 +64,7 @@ function RoleCard() {
       >
         <SectionHeader title="Latest Role" subtitle="Here’s what I’m focused on right now. It covers the problems I work on each week, the tools I use, and the improvements I’m aiming for." />
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          <TiltCard className="sm:col-span-2 md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
+          <TiltCard className="sm:col-span-2 md:col-span-2 rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
             <motion.div variants={slideUpFast}>
               <h3 className="font-medium text-lg">
                 {exp.role} · {exp.company}
@@ -84,7 +84,7 @@ function RoleCard() {
               </ul>
             </motion.div>
           </TiltCard>
-          <TiltCard className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
+          <TiltCard className="rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
             <motion.div variants={slideUpFast}>
               {exp.stack && (
                 <>
@@ -247,7 +247,7 @@ function Contact({ profile }: { profile: typeof profileBase }) {
               </p>
             )}
           </div>
-          <TiltCard className="bg-white/70 dark:bg-neutral-900/60 backdrop-blur rounded-3xl">
+          <TiltCard className="bg-white/70 dark:bg-neutral-900/60 rounded-3xl">
             <form className="space-y-3 p-3" action={action} method={hasEndpoint ? "POST" : "post"} encType={hasEndpoint ? "application/x-www-form-urlencoded" : "text/plain"}>
               {hasEndpoint && (
                 <>

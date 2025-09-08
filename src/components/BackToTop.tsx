@@ -17,7 +17,7 @@ export default function BackToTop() {
   return (
     <motion.button
       onClick={scrollTop}
-      className="fixed left-1/2 -translate-x-1/2 bottom-6 z-40 rounded-full border border-[var(--accent)] text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.06)] hover:bg-[rgba(var(--accent-rgb),0.12)] backdrop-blur px-5 py-3 text-sm"
+      className="fixed right-4 sm:right-6 bottom-20 sm:bottom-6 z-40 rounded-full border border-[var(--accent)] text-[var(--accent)] bg-[rgba(var(--accent-rgb),0.06)] hover:bg-[rgba(var(--accent-rgb),0.12)] backdrop-blur px-5 py-3 text-sm"
       initial={{ opacity: 0, y: 20, scale: 0.95 }}
       animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
       transition={{ duration: 0.2 }}
@@ -27,3 +27,4 @@ export default function BackToTop() {
     </motion.button>
   );
 }
+

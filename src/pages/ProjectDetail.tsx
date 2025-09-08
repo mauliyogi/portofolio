@@ -10,7 +10,7 @@ export default function ProjectDetailPage() {
   if (!project) return <Navigate to="/projects" replace />;
   return (
     <main className="py-16">
-      <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-3xl px-4">
+      <motion.div variants={slideUp} initial="show" animate="show" className="mx-auto max-w-3xl px-4">
         <Link to="/projects" className="text-sm underline underline-offset-4 text-[var(--accent)]">← Back to projects</Link>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">{project.title}</h1>
         <p className="mt-1 text-sm text-neutral-500">{project.tag} {project.status ? `• ${project.status}` : ''}</p>

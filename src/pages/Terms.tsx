@@ -5,7 +5,7 @@ import { fadeIn } from "../ui/anim";
 export default function TermsPage() {
   return (
     <main className="py-16">
-      <motion.div variants={fadeIn} initial="hidden" whileInView="show" viewport={{ once: true }} className="mx-auto max-w-6xl px-4">
+      <motion.div variants={fadeIn} initial="show" animate="show" className="mx-auto max-w-6xl px-4">
         <h1 className="text-2xl md:text-3xl font-semibold tracking-tight">Terms of Service</h1>
         <p className="mt-3 text-sm text-neutral-700 dark:text-neutral-300 max-w-3xl">
           This site shares personal projects, notes, and demos. Content is provided as-is without warranties. You may browse and link to pages; please request permission before reusing content, images, or code.
@@ -19,4 +19,3 @@ export default function TermsPage() {
     </main>
   );
 }
-

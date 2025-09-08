@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #0ea5e9; /* sky-500 */
+  --accent-rgb: 14, 165, 233;
+  --accent2: #22c55e; /* emerald-500 */
+}
+.dark {
+  /* Slightly warmer accent in dark for contrast */
+  --accent: #22c55e; /* emerald-500 */
+  --accent-rgb: 34, 197, 94;
+}
+

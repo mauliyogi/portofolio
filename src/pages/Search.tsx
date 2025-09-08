@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useLocation, Link } from "react-router-dom";
 import { projects, posts } from "../data";
-import { slideUp, slideUpFast, fadeIn } from "../ui/anim";
+import { slideUp, slideUpFast, fadeIn, staggerContainer, staggerItem } from "../ui/anim";
 import TiltCard from "../ui/tilt";
 
 export default function SearchPage() {
@@ -18,16 +18,21 @@ export default function SearchPage() {
 
   return (
     <main className="py-16">
-      <motion.div variants={slideUp} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mx-auto max-w-6xl px-4">
+      <motion.div variants={slideUp} initial="show" animate="show" className="mx-auto max-w-6xl px-4">
         <SectionHeader title={`Search${q ? `: "${q}"` : ''}`} />
 
         <div className="mt-8">
           <h3 className="text-sm uppercase tracking-wide text-neutral-500">Projects ({projectResults.length})</h3>
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
+          <motion.div
+            variants={staggerContainer(0.05)}
+            initial="hidden"
+            animate="show"
+            className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch"
+          >
             {projectResults.map((p) => (
               <Link key={p.id} to={`/projects/${p.id}`} className="group h-full">
-                <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 backdrop-blur overflow-hidden">
-                  <motion.div className="h-full flex flex-col" variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+                <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 bg-white/70 dark:bg-neutral-900/60 overflow-hidden">
+                  <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
                     <ProjectCover id={p.id} title={p.title} />
                     <div className="p-6 flex-1 flex flex-col">
                       <div className="text-xs uppercase tracking-wide text-[var(--accent)]">{p.tag}</div>
@@ -39,16 +44,21 @@ export default function SearchPage() {
               </Link>
             ))}
             {projectResults.length === 0 && <p className="text-sm text-neutral-500">No projects found.</p>}
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-10">
           <h3 className="text-sm uppercase tracking-wide text-neutral-500">Posts ({postResults.length})</h3>
-          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch">
+          <motion.div
+            variants={staggerContainer(0.05)}
+            initial="hidden"
+            animate="show"
+            className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-6 items-stretch"
+          >
             {postResults.map((p) => (
               <Link key={p.id} to={`/blog/${p.id}`} className="group h-full">
-                <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
-                  <motion.div className="h-full flex flex-col" variants={slideUpFast} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
+                <TiltCard className="h-full rounded-3xl border border-neutral-200 dark:border-neutral-800 p-6 bg-white/70 dark:bg-neutral-900/60">
+                <motion.div className="h-full flex flex-col" variants={staggerItem} initial="hidden" animate="show">
                     <div className="text-xs text-neutral-500">{new Date(p.date).toLocaleDateString()}</div>
                     <div className="mt-1 font-medium text-lg tracking-tight group-hover:underline group-hover:text-[var(--accent)] underline-offset-4">{p.title}</div>
                     <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300 flex-1">{p.excerpt}</p>
@@ -57,7 +67,7 @@ export default function SearchPage() {
               </Link>
             ))}
             {postResults.length === 0 && <p className="text-sm text-neutral-500">No posts found.</p>}
-          </div>
+          </motion.div>
         </div>
       </motion.div>
     </main>
