@@ -10,6 +10,7 @@ import ProjectDetailPage from "./pages/ProjectDetail";
 import PostDetailPage from "./pages/PostDetail";
 import TermsPage from "./pages/Terms";
 import PrivacyPage from "./pages/Privacy";
+import NotFoundPage from "./pages/NotFound";
 
 export default function AppRoutes() {
   return (
@@ -24,7 +25,7 @@ export default function AppRoutes() {
         <Route path="terms" element={<TermsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
         <Route path="search" element={<SearchPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );
