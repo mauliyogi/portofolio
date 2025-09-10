@@ -72,7 +72,7 @@ function MasonrySkills() {
 
 function Highlights() {
   const nav = useNavigate();
-  const picks = allProjects.filter((p) => ["fixed-wing", "spraying-drone", "bulk-qr"].includes(p.id));
+  const picks = allProjects.filter((p) => ["fixed-wing", "spray-drone", "bulk-qr"].includes(p.id));
   return (
     <section className="py-16">
       <motion.div
