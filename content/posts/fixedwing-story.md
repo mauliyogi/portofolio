@@ -6,8 +6,6 @@ tags: ["UAV", "Mapping", "Projects"]
 excerpt: "From trial-and-error crashes to reliable 50-minute flights, here’s how we built a fixed-wing UAV for large-scale mapping in palm oil plantations."
 ---
 
-# Behind the Build: Fixed-Wing UAV for Aerial Mapping
-
 Mapping is supposed to run on a schedule. In our operation, aerial surveys must be flown periodically throughout the year to keep plantation maps up to date. On paper that looks straightforward. In practice, **UAV operations rarely run smoothly**—weather shifts, hardware glitches, and software failures stack up, and the breakdown time makes it hard to stick to schedule.  
 
 Commercial UAVs that can cover large areas are powerful but **expensive to buy and maintain**. Even smaller drones like DJI units, with limited coverage, are costly. When they break, spare parts take weeks and repairs require the vendor. That means downtime we can’t afford, and no way to fix small issues ourselves in the field.  
