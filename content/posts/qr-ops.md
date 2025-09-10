@@ -50,11 +50,10 @@ That shift reflects a broader cultural trend: people don’t bother writing ever
 
 ## Technical Choices
 
-To keep things lightweight and accessible, I used **Next.js** for the framework and deployed on **Vercel**. QR code generation happens client-side using a JavaScript library, which means no data ever leaves the user’s browser. This was important for security and privacy, especially since the maps we verify are often sensitive.  
+Snap QR Maker is built with **React** and **TypeScript**, bundled using **Vite** for fast builds and development. It’s styled with **TailwindCSS** and uses Radix-based components from **shadcn/ui** for the interface.  
 
-The interface is deliberately minimal. Users see a live preview as they type, can customize size and colors, and download the code instantly. The bulk feature fits naturally into this workflow without cluttering the design.
+The app is deployed on **Vercel**, which makes it easy to share and scale without extra setup. All QR code generation happens in the browser using the `qrcode` library, so no data ever leaves the user’s device—important for workflows that involve sensitive documents.
 
----
 
 ## What I Learned
 
