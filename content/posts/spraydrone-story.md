@@ -6,7 +6,6 @@ tags: ["UAV", "Agriculture", "Projects"]
 excerpt: "From management’s idea to field-tested operations, here’s how we built and refined a spray drone for plantation work."
 ---
 
-# Behind the Build: Spray Drone for Plantation Operations
 
 Management gave the order: **build a spray drone.** The reasoning was clear—manual spraying is slow, unsafe, and exposes workers to hazardous chemicals. Aerial spraying could be safer, faster, and more effective. Instead of depending on expensive vendors, we decided to build and operate one ourselves.  
 
