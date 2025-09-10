@@ -9,10 +9,6 @@ details: "10 L tank, ~15 min flight, 8 L/min spray rate, dual 22000 mAh 6S batte
 cover: /covers/spray-drone.svg
 ---
 
-# Spray Drone for Plantation Operations
-
-![Cover placeholder – spray drone in flight over crops](/images/spraydrone-cover.jpg)
-
 This project is a **spray-capable multirotor UAV** built for plantation operations. With a 10-liter payload, reliable spraying hardware, and flexible flight modes, it automates chemical application in crops that are difficult or dangerous to treat manually.  
 
 ---
