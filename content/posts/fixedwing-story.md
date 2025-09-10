@@ -3,80 +3,79 @@ id: "fixedwing-story"
 title: "Behind the Build: Fixed-Wing UAV for Aerial Mapping"
 date: "2025-02-22"
 tags: ["UAV", "Mapping", "Projects"]
-excerpt: "How I built a long-endurance fixed-wing UAV to cover 250 hectares per flight for agriculture and surveying."
+excerpt: "From trial-and-error crashes to reliable 50-minute flights, here’s how we built a fixed-wing UAV for large-scale mapping in palm oil plantations."
 ---
 
 # Behind the Build: Fixed-Wing UAV for Aerial Mapping
 
-Multirotor drones are everywhere in mapping, but their biggest weakness is endurance. A half-hour flight can only cover a small block before the operator has to land, swap batteries, and start again. For **large plantations or survey sites**, that process becomes inefficient fast.  
+Mapping is supposed to run on a schedule. In our operation, aerial surveys must be flown periodically throughout the year to keep plantation maps up to date. On paper that looks straightforward. In practice, **UAV operations rarely run smoothly**—weather shifts, hardware glitches, and software failures stack up, and the breakdown time makes it hard to stick to schedule.  
 
-I wanted to see if I could build something that stretched endurance and efficiency further—a **fixed-wing UAV** tuned for mapping. The result was a platform that can fly for nearly an hour, carry a professional camera, and maintain stable telemetry over long distances.
+Commercial UAVs that can cover large areas are powerful but **expensive to buy and maintain**. Even smaller drones like DJI units, with limited coverage, are costly. When they break, spare parts take weeks and repairs require the vendor. That means downtime we can’t afford, and no way to fix small issues ourselves in the field.  
 
----
-
-## Why a Fixed-Wing?
-
-The starting point was simple: endurance. Fixed-wing aircraft glide efficiently, meaning more time in the air with less energy. For mapping projects, that translates directly into coverage.  
-
-A typical multirotor might handle 30 hectares in one flight. This UAV can cover around **250 hectares in a single sortie**, with consistent overlaps and sharp imagery. For agriculture, especially palm oil plantations, that difference is huge—what once took a full day of flights can be condensed into a few missions.
+That’s what pushed us to take a different approach: learn how these aircraft work, then build one we could operate and maintain ourselves.
 
 ---
 
-## Performance Targets
+## From Kits to Crashes
 
-The aircraft was tuned to hit a few core numbers:  
+We started with commercial units, then experimented with kits designed for FPV hobbyists. The goal was to **modify them into mapping-capable fixed-wings** with long endurance and stability. It took months, then years, of trial and error.  
 
-- **Flight time:** ~50 minutes with 30% reserve for safety.  
-- **Coverage:** ~250 hectares per flight under survey settings.  
-- **Cruise speed:** ~12 m/s for stable mapping lines.  
-- **Mission range:** Up to 35 km.  
-- **Telemetry:** Reliable to 12 km in flat terrain.  
-- **Payload:** 3–5 kg, tested with a **Sony A5100 + 16mm lens**.  
-
-These became the benchmarks to judge every design choice. If a change compromised endurance, payload stability, or telemetry, it didn’t make the cut.
+Crashes were frequent at the beginning. Skills weren’t there yet, knowledge gaps were wide, and every test flight revealed something new to fix. One of the toughest moments came when we had to **demonstrate the UAV in front of top management**. The pressure was overwhelming: one failure could derail confidence in the entire initiative. The flight didn’t go well, and the fallout was heavy with threats and criticism. But instead of shutting down the project, that experience forced us to improve and build the confidence that eventually made the UAV reliable.
 
 ---
 
-## Challenges Along the Way
+## Field-Proven in Plantations
 
-Like any project, this one wasn’t without obstacles.  
+Today, the UAV operates primarily in **palm oil plantations**. Conditions there are rarely forgiving: narrow gaps for takeoff, rough terrain for landings, and unpredictable wind. The aircraft survives because of a **powerful motor, durable structure, and careful piloting**. Strong performance in tricky environments became one of its defining strengths.  
 
-**Balancing weight vs. endurance** was constant. Adding payload support meant reinforcement, but reinforcement meant more mass. Every gram counted.  
-
-**Telemetry reliability** was another hurdle. Long missions are only useful if the operator can monitor them in real time. That meant tuning antenna placement, link protocols, and field testing until communication stayed solid at range.  
-
-Finally, **field recovery** had to be practical. Runways aren’t an option in plantations or survey sites, so the UAV needed to survive belly landings on rough ground. Reinforcing the structure without compromising aerodynamics took iteration and testing.
+Endurance was tested incrementally. Each flight pushed a little further until we were confident it could return safely with at least a **30% reserve battery margin**. That conservative approach gave operators confidence to stretch missions without risking loss.
 
 ---
 
-## Real-World Use
+## Workflow in Practice
 
-The UAV’s sweet spot is in **agriculture and surveying**. In palm oil plantations, operators need frequent aerial data to monitor crop health and plan management. With this aircraft, one flight can cover an entire plantation block, reducing the workload dramatically compared to multirotors.  
+A typical mission starts with **surveying for a ground control station (GCS) spot and safe landing area**. Once that’s locked in, the team digitizes the survey boundary into shapefiles, splits the AOI into chunks the UAV can handle, and loads the missions.  
 
-The imagery captured with the **Sony A5100 payload** has proven sharp and reliable for orthophotos, 3D reconstructions, and vegetation indices. For operators, that means the data pipeline stays simple—collect, stitch, analyze.
+On good days, the aircraft flies **5–8 sorties**, each covering around **250 hectares** (slightly less when operating far from the GCS). A week of flights generates terabytes of imagery, which is processed into **orthomosaics and canopy models (CMF)**.  
+
+The workflow is handled by a **two-man team**: one pilot, one crew. Feedback from colleagues and clients has been strong—requests for survey data keep coming, proving the value of what the UAV delivers.
+
+---
+
+## Specs at a Glance
+
+- **Endurance:** ~50 minutes (30% reserve)  
+- **Coverage:** ~250 ha/flight  
+- **Cruise speed:** ~12 m/s  
+- **Range:** Up to 35 km  
+- **Telemetry:** Stable up to 12 km in flat terrain  
+- **Payload:** 3–5 kg, tested with **Sony A5100 + 16mm lens**  
+
+These numbers mean one fixed-wing sortie can replace several multirotor flights, cutting downtime and operational cost.
 
 ---
 
 ## Lessons Learned
 
-A few takeaways stood out from the build:  
-
-- **Design is compromise.** Every improvement in payload support or durability had to be weighed against flight time.  
-- **Telemetry is as important as airframe.** A long-range aircraft without stable communication is just a glider.  
-- **Field conditions matter.** It’s easy to design for perfect launches and landings, but real-world operations require ruggedness.  
-
-These lessons shaped the platform into something practical, not just experimental.
+- **Design is compromise.** Every reinforcement for durability had to be balanced against weight and endurance.  
+- **Telemetry matters.** Long flights are only valuable if operators can monitor them in real time.  
+- **Pressure is part of growth.** Early failures, even in front of management, pushed the team to refine and persist.  
+- **Field ruggedness counts.** The ability to belly-land safely in plantations made the UAV usable in real operations, not just in theory.  
 
 ---
 
-## Looking Ahead
+## What’s Next
 
-The current aircraft works well as a conventional fixed-wing, but the next frontier is **VTOL (Vertical Take-Off and Landing)**. With VTOL, the UAV could launch and recover in tight spaces without catapults or hand-throws, expanding its usability without sacrificing endurance. It’s a natural evolution for this platform.
+The UAV currently operates **BVLOS (Beyond Visual Line of Sight)**, delivering consistent mapping missions. Next steps include:  
+
+- Extending endurance further.  
+- **VTOL (Vertical Take-Off and Landing)** modifications to simplify launch and recovery.  
+- Integrating advanced payloads like **multispectral sensors and LiDAR** for higher-value datasets.  
+
+Each upgrade will keep the core principle intact: build tools that are **efficient, reliable, and maintainable in the field**.
 
 ---
 
 ## Closing
 
-This project started as an experiment in endurance but turned into a working **mapping platform**. With nearly an hour of safe flight, reliable telemetry, and support for professional payloads, it can handle large-scale agricultural and survey missions with ease.  
-
-It’s not the end of the journey—VTOL and other improvements are on the horizon—but even now, the UAV shows what’s possible when you focus on efficiency, stability, and real-world usability.
+From hobby kits and crashes to a stable mapping platform, this fixed-wing UAV is the result of persistence and problem-solving. It now delivers high-quality survey data at scale—efficiently, affordably, and under the control of the operators who built it.  
