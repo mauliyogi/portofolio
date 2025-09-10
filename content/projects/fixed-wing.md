@@ -32,7 +32,7 @@ The UAV consistently delivers the following capabilities:
 - **Cruise speed:** ~12 m/s, optimized for steady mapping and consistent image overlap.  
 - **Mission range:** 35 km depending on payload and conditions.  
 - **Telemetry:** Stable up to 12 km in flat terrain for live monitoring and control.  
-- **Payload capacity:** 3–5 kg, tested with a **Sony A5100 + 16mm lens** as reference.  
+- **Payload capacity:** 3 kg, tested with a **Sony A5100 + 16mm lens** as reference.  
 
 These numbers allow the UAV to replace several multirotor sorties with a single flight, lowering operational cost and complexity.
 
@@ -58,7 +58,7 @@ Beyond agriculture, the UAV is also suited for environmental monitoring, forestr
 
 Building this UAV was a process of balancing trade-offs:  
 
-- **Endurance vs. weight:** Achieving long flight times meant optimizing every component while still supporting a 3–5 kg payload.  
+- **Endurance vs. weight:** Achieving long flight times meant optimizing every component while still supporting a 3 kg payload.  
 - **Telemetry stability:** Maintaining a clean link at long ranges required tuning antennas and ensuring the aircraft stayed within safe communication corridors.  
 - **Field recovery:** The aircraft was reinforced for belly landings, since survey sites often lack runways. This avoided the need for additional ground equipment without compromising the payload.  
 
