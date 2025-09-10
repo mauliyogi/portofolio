@@ -9,9 +9,6 @@ details: "~50 min flight (30% reserve), ~250 ha/flight, 35 km mission range, up 
 cover: /covers/fixed-wing.svg
 ---
 
-# Fixed-Wing UAV for Aerial Mapping
-
-![Cover placeholder – Fixed-wing UAV in flight](/images/fixedwing-cover.jpg)
 
 This project is a **fixed-wing UAV** designed to bring endurance and efficiency into aerial mapping workflows. It can fly for close to an hour, carry professional cameras, and provide stable telemetry links over long distances. The result is a platform capable of covering hundreds of hectares per flight, something multirotor drones struggle to achieve.
 
