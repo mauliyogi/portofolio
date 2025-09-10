@@ -6,7 +6,6 @@ tags: ["Web App", "Next.js", "QR Codes"]
 excerpt: "A lightweight web tool for generating single or bulk QR codes, built to streamline document verification but flexible enough for many everyday uses."
 ---
 
-# Snap QR Maker: Behind the Build
 
 I built [Snap QR Maker](https://snap-qr-maker.vercel.app/) to solve a practical need in my daily work, but it grew into a tool that others can use for many different purposes. At its core, it’s a lightweight, web-based QR code generator with bulk support—fast, simple, and accessible from anywhere.
 
