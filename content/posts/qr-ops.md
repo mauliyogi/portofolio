@@ -1,9 +1,9 @@
 ---
-id: qr-ops
-title: Snap QR Maker: Bulk Code Generation for Mapping and Beyond
-date: 2025-02-14
-tags: [Web App, Next.js, QR Codes]
-excerpt: A lightweight web tool for generating single or bulk QR codes, built to streamline document verification but flexible enough for many everyday uses.
+id: "qr-ops"
+title: "Snap QR Maker: Bulk Code Generation for Mapping and Beyond"
+date: "2025-02-14"
+tags: ["Web App", "Next.js", "QR Codes"]
+excerpt: "A lightweight web tool for generating single or bulk QR codes, built to streamline document verification but flexible enough for many everyday uses."
 ---
 
 # Snap QR Maker: Behind the Build
