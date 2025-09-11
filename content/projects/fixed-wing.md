@@ -6,7 +6,7 @@ status: Shipped
 stack: [UAV, Assembly, Tuning]
 summary: Long-endurance mapping platform with stable telemetry and professional payload support.
 details: "~50 min flight (30% reserve), ~250 ha/flight, 35 km mission range, up to 12 km telemetry in flat terrain."
-cover: /covers/fixed-wing.svg
+cover: /covers/fixed-wing.png
 ---
 
 

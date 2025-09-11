@@ -1,10 +1,12 @@
+import { Youtube } from "lucide-react";
+
 export const profile = {
   name: "Mauli Yogi",
   headline: "UAV & GIS Specialist",
   summary:
     "I run end-to-end aerial mapping — from mission planning to processing and QA — and build tools and scripts that remove repetitive steps, speed delivery, and improve traceability.",
   story:
-    "I am a UAV and GIS specialist based in Central Kalimantan, Indonesia. I manage the full aerial mapping workflow—from mission planning and drone operations to data processing, QA, and delivery. I assemble and maintain both fixed-wing and quadcopter UAV platforms for plantation monitoring and spot spraying, and I develop custom automation tools in Python and TypeScript to remove repetitive steps in Metashape, ArcMap, and mission planning. Many of these tools were built with the help of AI technologies, which I use to accelerate coding, improve reliability, and design smarter workflows. By combining UAV operations, GIS expertise, and AI-assisted development, I cut hours of manual effort down to minutes, improve data accuracy, and deliver consistent, decision-ready outputs that support large-scale plantation management.",
+    "I am a UAV and GIS specialist based in Central Kalimantan, Indonesia. I manage the full aerial mapping workflow—from mission planning and drone operations to data processing, QA, and delivery. I assemble and maintain both fixed-wing and quadcopter UAV platforms for plantation monitoring and spot spraying, and I develop custom tools in Python to remove repetitive steps in Metashape, ArcMap, and mission planning. Many of these tools were built with the help of AI technologies, which I use to accelerate coding, improve reliability, and design smarter workflows. By combining UAV operations, GIS expertise, and AI-assisted development, I cut hours of manual effort down to minutes, improve data accuracy, and deliver consistent, decision-ready outputs that support large-scale plantation management.",
   // Place your photo at public/avatar.jpg (or update this path)
   avatarUrl: "/avatar.jpg",
   links: {
@@ -12,7 +14,8 @@ export const profile = {
     phone: "+62 821-5483-4015",
     linkedin: "https://www.linkedin.com/in/mauliyogi",
     github: "https://github.com/mauliyogi",
-    coffee: "https://www.buymeacoffee.com/mauliyogi",
+    coffee: "https://ko-fi.com/mauliyogi",
+    Youtube: "https://www.youtube.com/@mauliyogi",
     cv: "/resume.pdf",
     // Optional: paste your form endpoint to enable POST submissions
     // Example: "https://formspree.io/f/abc12345" or a Getform URL

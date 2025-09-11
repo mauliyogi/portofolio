@@ -5,8 +5,8 @@ tag: Hardware
 status: Shipped
 stack: [UAV, Assembly, Spraying]
 summary: Multirotor UAV equipped with a precision spraying system for agriculture and plantation use.
-details: "10 L tank, ~15 min flight, 8 L/min spray rate, dual 22000 mAh 6S batteries, 2 min battery swap."
-cover: /covers/spray-drone.svg
+details: "16 L tank, ~15 min flight, 8 L/min spray rate, dual 22000 mAh 6S batteries, 2 min battery swap."
+cover: /covers/spray-drone.png
 ---
 
 This project is a **spray-capable multirotor UAV** built for plantation operations. With a 10-liter payload, reliable spraying hardware, and flexible flight modes, it automates chemical application in crops that are difficult or dangerous to treat manually.  
@@ -25,7 +25,7 @@ A spray drone changes this. By flying low and evenly distributing chemicals with
 
 ![Specs infographic placeholder – spray drone endurance, payload, coverage](/images/spraydrone-specs.png)
 
-- **Tank capacity:** 10 L  
+- **Tank capacity:** 16 L  
 - **Spray rate:** ~8 L/min  
 - **Flight time:** ~15 min per tank  
 - **Coverage per sortie:** ~0.5 ha for high-density crops (e.g. mucuna); ~1 ha in lighter use cases  
@@ -43,7 +43,7 @@ This performance means operators can cover several hectares per day, depending o
 The spraying system is designed for **consistency and flexibility**:  
 
 - **Pump:** Brushless diaphragm pump for stable pressure.  
-- **Nozzles:** Two spray sticks, each with dual nozzles, delivering **4–8 m spray width**.  
+- **Nozzles:** 4 nozzles attached to the motor, delivering **4–8 m spray width**.  
 - **Droplets:** Variable size depending on chemical formulation.  
 - **Payload mount:** Balanced and damped to reduce vibration under full load.  
 
@@ -95,7 +95,7 @@ Here, the spray drone proved itself invaluable, providing coverage where no grou
 
 Planned upgrades include:  
 
-- **Increased capacity:** 16 L and 30 L versions.  
+- **Increased capacity:** 30 L versions.  
 - **Expanded sensors:** obstacle avoidance, FPV camera for precision, floodlight for night ops.  
 - **Navigation:** RTK for higher positional accuracy.  
 - **Extended operations:** BVLOS support for covering larger plantations in fewer deployments.  
